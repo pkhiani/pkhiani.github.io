@@ -79,6 +79,12 @@ const INFO = {
 				logo: "/asymmetrix-logo.png",
 			},
 			{
+				label: "Creatorify",
+				sublabel: "Marketplace for X creators",
+				url: "https://creatorify.io",
+				icon: "store",
+			},
+			{
 				label: "Podcast",
 				sublabel: "Listen on Spotify",
 				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
