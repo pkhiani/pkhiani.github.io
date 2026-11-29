@@ -23,7 +23,7 @@ function webglAvailable() {
  * lazily once the page is idle), and poking the cat pops them.
  * Without WebGL it falls back to the original image with the Zs baked in.
  */
-const SleepyCat = ({ lazy = false, onPoke }) => {
+const SleepyCat = ({ lazy = false, alwaysAnimate = false, onPoke }) => {
 	const wrapperRef = useRef(null);
 	const canvasRef = useRef(null);
 	const sceneRef = useRef(null);
@@ -38,9 +38,11 @@ const SleepyCat = ({ lazy = false, onPoke }) => {
 		let cancelled = false;
 		let observer;
 		let resizeObserver;
-		const reducedMotion = window.matchMedia(
-			"(prefers-reduced-motion: reduce)"
-		).matches;
+		// The Zs are a small, gentle loop, so the phone links page keeps them
+		// moving (and pokeable) even when the phone has Reduce Motion turned on.
+		const reducedMotion =
+			!alwaysAnimate &&
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 		const load = () =>
 			import("./sleepyCatScene").then(({ default: create }) => {
@@ -111,7 +113,7 @@ const SleepyCat = ({ lazy = false, onPoke }) => {
 			if (sceneRef.current) sceneRef.current.dispose();
 			sceneRef.current = null;
 		};
-	}, [lazy]);
+	}, [lazy, alwaysAnimate]);
 
 	const poke = () => {
 		if (sceneRef.current) sceneRef.current.poke();
