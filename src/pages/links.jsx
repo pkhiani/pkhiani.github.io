@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
 import INFO from "../data/user";
+import SEO from "../data/seo";
 import { iconFor } from "../components/common/icons";
 import { trackProps } from "../analytics";
 
@@ -45,6 +46,7 @@ const LinkButton = ({ item }) => {
 
 const Links = () => {
 	const { bio, items, socials } = INFO.links;
+	const home = SEO.find((item) => item.page === "home");
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -53,10 +55,8 @@ const Links = () => {
 	return (
 		<React.Fragment>
 			<Helmet>
-				<title>{`${INFO.main.fullName} | Links`}</title>
-				<meta name="description" content={bio} />
-				<link rel="canonical" href={`${INFO.main.url}/links`} />
-				<meta property="og:url" content={`${INFO.main.url}/links`} />
+				<title>{home.title}</title>
+				<meta name="description" content={home.description} />
 			</Helmet>
 
 			<main className="links-page">

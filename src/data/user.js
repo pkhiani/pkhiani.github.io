@@ -57,7 +57,7 @@ const INFO = {
 		},
 	},
 
-	// Link-in-bio page at /links (replaces Linktree).
+	// Link-in-bio page, shown as the home page on phones (replaces Linktree).
 	// Order here is the order on the page. Every click is tracked in Umami
 	// as an event named "link: <label>". To add a link, copy a line.
 	// Optional fields: sublabel (small grey text), logo (image in /public),
@@ -66,13 +66,6 @@ const INFO = {
 	links: {
 		bio: "Product manager. I help experts and creators build products people pay for.",
 		items: [
-			{
-				label: "Work with me",
-				sublabel: "Have expertise or an audience? Let's build your product.",
-				url: "https://linkedin.com/in/pavan-khiani",
-				icon: "linkedin",
-				primary: true,
-			},
 			{
 				label: "Well Earned",
 				sublabel: "My iOS app: earn your screen time",
@@ -104,10 +97,11 @@ const INFO = {
 				icon: "medium",
 			},
 			{
-				label: "My website",
-				sublabel: "pavankhiani.xyz",
-				url: "/",
-				icon: "web",
+				label: "Work with me",
+				sublabel: "Have expertise or an audience? Let's build your product.",
+				url: "https://linkedin.com/in/pavan-khiani",
+				icon: "linkedin",
+				primary: true,
 			},
 		],
 		// Small icon row under the bio
@@ -115,8 +109,6 @@ const INFO = {
 			{ label: "X", icon: "x", url: "https://x.com/pavan_khi" },
 			{ label: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/pavan-khiani" },
 			{ label: "GitHub", icon: "github", url: "https://github.com/pkhiani" },
-			{ label: "Medium", icon: "medium", url: "https://pkhiani.medium.com/" },
-			{ label: "Spotify", icon: "spotify", url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f" },
 		],
 	},
 
