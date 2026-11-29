@@ -74,7 +74,7 @@ const INFO = {
 			},
 			{
 				label: "Asymmetrix",
-				sublabel: "AI stock research: find 10x stocks early",
+				sublabel: "AI research to find 10x stocks",
 				url: "https://asymmetrix.xyz",
 				logo: "/asymmetrix-logo.png",
 			},
@@ -98,7 +98,7 @@ const INFO = {
 			},
 			{
 				label: "Work with me",
-				sublabel: "Have expertise or an audience? Let's build your product.",
+				sublabel: "Let's build your product",
 				url: "https://linkedin.com/in/pavan-khiani",
 				icon: "linkedin",
 				primary: true,
