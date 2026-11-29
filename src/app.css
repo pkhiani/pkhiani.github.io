@@ -31,6 +31,14 @@ body {
 	background-color: #dccdf7;
 }
 
+/* Phones get the links page, whose gradient starts lighter */
+@media (max-width: 768px) {
+	html,
+	body {
+		background-color: #d9d3fc;
+	}
+}
+
 .content-wrapper {
 	max-width: 1000px;
 	margin: 0 auto;

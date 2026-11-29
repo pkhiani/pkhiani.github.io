@@ -129,6 +129,15 @@ html.links-active body {
 		border-color 0.2s ease;
 }
 
+/* the email button looks exactly like the link buttons */
+button.links-btn {
+	width: 100%;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	appearance: none;
+}
+
 .links-btn:hover {
 	background-color: #faf8ff;
 }

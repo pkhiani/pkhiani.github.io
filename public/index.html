@@ -8,6 +8,26 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="theme-color" content="#000000" />
 
+		<!-- Before the app loads: hide the plain crawler copy of the page (it is
+		     for search engines and AI crawlers, which read it without running
+		     JavaScript) and paint the background, so nothing flashes. -->
+		<script>
+			document.documentElement.className += " js";
+		</script>
+		<style>
+			html {
+				background: #dccdf7;
+			}
+			@media (max-width: 768px) {
+				html {
+					background: #d9d3fc;
+				}
+			}
+			.js #seo-fallback {
+				display: none;
+			}
+		</style>
+
 		<title>Pavan Khiani | Product Manager for Experts & Creators</title>
 		<meta
 			name="description"

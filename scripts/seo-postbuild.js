@@ -8,7 +8,9 @@
  * data the React app renders (src/data/user.js + seo.js) and writes into
  * build/:
  *   - index.html : readable HTML fallback inside #root (React replaces it on
- *                  load) + schema.org JSON-LD
+ *                  load) + schema.org JSON-LD. Visitors with JavaScript never
+ *                  see it (public/index.html hides #seo-fallback), which stops
+ *                  the desktop copy flashing on phones before the app loads.
  *   - llms.txt   : plain-text summary of the site for LLMs (llmstxt.org)
  *
  * It never fails the deploy: on error it logs a warning and leaves the build
@@ -125,7 +127,7 @@ function staticHtml(INFO) {
 	const { homepage, services, projectsTitle, work, socials } = INFO;
 	const link = (href, text) =>
 		`<a href="${esc(href)}" rel="noopener">${esc(text)}</a>`;
-	return `<main style="max-width:1000px;margin:0 auto;padding:48px 24px;font-family:Arial,Helvetica,sans-serif;color:#27272a;line-height:1.6">
+	return `<main id="seo-fallback" style="max-width:1000px;margin:0 auto;padding:48px 24px;font-family:Arial,Helvetica,sans-serif;color:#27272a;line-height:1.6">
 <h1>${esc(homepage.title)}</h1>
 <p>${esc(homepage.description)}</p>
 <section><h2>${esc(services.title)}</h2>
@@ -136,7 +138,7 @@ function staticHtml(INFO) {
 				`<li><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></li>`
 		)
 		.join("")}</ol>
-<p>${esc(services.cta.text)} ${link(socials.linkedin, services.cta.linkText)}</p></section>
+<p>${esc(services.cta.text)} ${link(socials.linkedin, "Message me on LinkedIn")}</p></section>
 <section><h2>${esc(projectsTitle)}</h2>
 <ul>${INFO.projects
 		.map(
