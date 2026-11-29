@@ -18,29 +18,17 @@
 }
 
 .page-content {
-	background-color: white;
+	/* Same lilac gradient as the phone links page */
+	background: #dccdf7;
+	background: linear-gradient(180deg, #d9d3fc 0%, #dccdf7 55%, #dec6f2 100%);
 	position: relative;
 }
 
-.page-content:before,
-.page-content:after {
-	content: "";
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: calc((100% - 1200px) / 2);
-	background-color: #fafafa;
-	border: 1px solid #f4f4f5;
-}
-
-.page-content:before {
-	left: 0;
-	z-index: 1;
-}
-
-.page-content:after {
-	right: 0;
-	z-index: 1;
+/* Colour the page behind everything too, so no white shows when the page
+   is pulled past its edges. */
+html,
+body {
+	background-color: #dccdf7;
 }
 
 .content-wrapper {
@@ -78,11 +66,6 @@
 }
 
 @media (max-width: 1270px) {
-	.page-content:before,
-	.page-content:after {
-		width: calc((100% - 90%) / 2);
-	}
-
 	.content-wrapper {
 		max-width: 90%;
 		padding-left: 10%;
@@ -91,11 +74,6 @@
 }
 
 @media (max-width: 1024px) {
-	.page-content:before,
-	.page-content:after {
-		width: calc((100% - 950px) / 2);
-	}
-
 	.content-wrapper {
 		max-width: 980px;
 	}
@@ -106,11 +84,6 @@
 		max-width: 90%;
 		margin: 0 auto;
 		padding: 0 10px;
-	}
-
-	.page-content:before,
-	.page-content:after {
-		display: none;
 	}
 
 	.title {

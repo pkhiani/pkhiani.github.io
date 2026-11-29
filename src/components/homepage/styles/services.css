@@ -24,13 +24,15 @@
 .services-step {
 	flex: 1;
 	padding: 25px;
-	border: 1px solid var(--quaternary-color);
+	border: 0;
 	border-radius: 20px;
+	background-color: white;
+	box-shadow: 0 1px 3px rgba(80, 60, 160, 0.08);
 	transition: background-color 0.3s ease-in-out;
 }
 
 .services-step:hover {
-	background-color: #fafafa;
+	background-color: #faf8ff;
 }
 
 .services-step-number {
@@ -62,7 +64,7 @@
 	margin-top: 30px;
 	padding: 25px;
 	border-radius: 20px;
-	background-color: #fafafa;
+	background-color: rgba(255, 255, 255, 0.6);
 }
 
 .services-cta-text {

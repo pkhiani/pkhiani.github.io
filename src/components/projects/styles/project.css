@@ -3,8 +3,10 @@
 .project {
 	height: 100%;
 	box-sizing: border-box;
-	border: 1px solid var(--quaternary-color);
+	border: 0;
 	border-radius: 20px;
+	background-color: white;
+	box-shadow: 0 1px 3px rgba(80, 60, 160, 0.08);
 	transition: background-color 0.3s ease-in-out;
 }
 
@@ -13,7 +15,7 @@
 }
 
 .project:hover {
-	background: #fafafa;
+	background: #faf8ff;
 }
 
 .project:hover .project-link {
@@ -38,6 +40,17 @@
 	max-width: 100%;
 	width: auto;
 	height: auto;
+}
+
+/* doubled class so it wins over Font Awesome's own svg rules */
+.project-logo .project-logo-icon.project-logo-icon {
+	box-sizing: content-box;
+	width: 22px;
+	height: 22px;
+	padding: 11px;
+	border-radius: 10px;
+	background-color: #f5f3ff;
+	color: var(--primary-color);
 }
 
 .project-title {

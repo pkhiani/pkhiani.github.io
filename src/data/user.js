@@ -164,14 +164,13 @@ const INFO = {
 			link: "https://asymmetrix.xyz",
 		},
 		{
-			title: "PM Prep",
-			description:
-				"Master the Art of the Product Interview",
+			title: "Creatorify",
+			description: "Marketplace for X creators & brands",
 			about:
-				"Interview prep platform where candidates practice real product management scenarios with guided reflection and personalized feedback.",
-			logo: "/pmprep-logo.png",
+				"Performance marketplace where brands discover X creators, launch campaigns, and measure the revenue they generate.",
+			icon: "store",
 			linkText: "View Project",
-			link: "https://pmprep.xyz/",
+			link: "https://creatorify.io",
 		},
 	],
 };

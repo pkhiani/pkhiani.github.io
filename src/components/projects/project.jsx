@@ -2,12 +2,14 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink } from "@fortawesome/free-solid-svg-icons";
 
+import { iconFor } from "../common/icons";
+
 import { trackProps } from "../../analytics";
 
 import "./styles/project.css";
 
 const Project = (props) => {
-	const { logo, title, description, linkText, link, logoStyle } = props;
+	const { logo, icon, title, description, linkText, link, logoStyle } = props;
 
 	return (
 		<React.Fragment>
@@ -20,7 +22,15 @@ const Project = (props) => {
 				>
 					<div className="project-container">
 						<div className="project-logo" style={logoStyle}>
-							<img src={logo} alt={`${title} logo`} />
+							{logo ? (
+								<img src={logo} alt={`${title} logo`} />
+							) : (
+								<FontAwesomeIcon
+									className="project-logo-icon"
+									icon={iconFor(icon)}
+									aria-hidden="true"
+								/>
+							)}
 						</div>
 						<h3 className="project-title">{title}</h3>
 						<div className="project-description">{description}</div>
