@@ -3,9 +3,9 @@
 .links-page {
 	min-height: 100vh;
 	min-height: 100dvh;
-	/* Linktree's periwinkle-to-orchid, at about 15% strength */
-	background: #f1eefd;
-	background: linear-gradient(180deg, #ece9fe 0%, #f1eafc 55%, #f4e8f9 100%);
+	/* Linktree's periwinkle-to-orchid, at about 25% strength */
+	background: #ebe0fb;
+	background: linear-gradient(180deg, #e6e2fd 0%, #ebe0fb 55%, #e9daf7 100%);
 	box-sizing: border-box;
 	padding: max(40px, env(safe-area-inset-top)) 16px
 		max(24px, env(safe-area-inset-bottom));
