@@ -171,6 +171,7 @@ const Links = () => {
 						</span>
 						<SleepyCat
 							lazy
+							alwaysAnimate
 							onPoke={() =>
 								track("easter egg: cat poked", { location: LOCATION })
 							}
