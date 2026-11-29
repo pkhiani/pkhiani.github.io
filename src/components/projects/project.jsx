@@ -1,7 +1,8 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink } from "@fortawesome/free-solid-svg-icons";
+
+import { trackProps } from "../../analytics";
 
 import "./styles/project.css";
 
@@ -11,7 +12,12 @@ const Project = (props) => {
 	return (
 		<React.Fragment>
 			<div className="project">
-				<Link to={link}>
+				<a
+					href={link}
+					target="_blank"
+					rel="noreferrer"
+					{...trackProps(title, { location: "homepage projects", url: link })}
+				>
 					<div className="project-container">
 						<div className="project-logo" style={logoStyle}>
 							<img src={logo} alt={`${title} logo`} />
@@ -26,7 +32,7 @@ const Project = (props) => {
 							<div className="project-link-text">{linkText}</div>
 						</div>
 					</div>
-				</Link>
+				</a>
 			</div>
 		</React.Fragment>
 	);
