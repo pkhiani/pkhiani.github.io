@@ -7,7 +7,7 @@ import {
 	faTiktok,
 	faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faGlobe } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faGlobe, faStore } from "@fortawesome/free-solid-svg-icons";
 
 // Font Awesome 6.4.0 has no X logo, so it is defined here (FA's faXTwitter path)
 export const faXTwitter = {
@@ -35,6 +35,7 @@ const ICONS = {
 	twitter: faXTwitter,
 	mail: faEnvelope,
 	web: faGlobe,
+	store: faStore,
 };
 
 export const iconFor = (name) => ICONS[name] || faGlobe;

@@ -3,7 +3,9 @@
 .links-page {
 	min-height: 100vh;
 	min-height: 100dvh;
-	background-color: #fafafa;
+	/* Linktree's periwinkle-to-orchid, at about 38% strength */
+	background: #dccdf7;
+	background: linear-gradient(180deg, #d9d3fc 0%, #dccdf7 55%, #dec6f2 100%);
 	box-sizing: border-box;
 	padding: max(40px, env(safe-area-inset-top)) 16px
 		max(24px, env(safe-area-inset-bottom));
@@ -70,7 +72,7 @@
 .links-socials a:hover,
 .links-socials a:focus-visible {
 	color: var(--primary-color);
-	background-color: #f0f0f1;
+	background-color: rgba(255, 255, 255, 0.65);
 }
 
 .links-list {
@@ -89,7 +91,7 @@
 	min-height: 64px;
 	padding: 12px 16px;
 	box-sizing: border-box;
-	border: 1px solid var(--quaternary-color);
+	border: 1px solid rgba(110, 90, 200, 0.12);
 	border-radius: 16px;
 	background-color: white;
 	color: var(--primary-color);
@@ -100,7 +102,7 @@
 }
 
 .links-btn:hover {
-	border-color: var(--tertiary-color);
+	border-color: rgba(110, 90, 200, 0.3);
 }
 
 .links-btn:active {
@@ -120,7 +122,7 @@
 	width: 40px;
 	height: 40px;
 	border-radius: 10px;
-	background-color: #f4f4f5;
+	background-color: #f5f3ff;
 	color: var(--primary-color);
 	font-size: 18px;
 	overflow: hidden;
@@ -181,6 +183,6 @@
 .links-footer {
 	margin-top: 32px;
 	text-align: center;
-	color: var(--tertiary-color);
+	color: #7d7794;
 	font-size: 12px;
 }

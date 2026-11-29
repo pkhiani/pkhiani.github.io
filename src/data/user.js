@@ -68,15 +68,21 @@ const INFO = {
 		items: [
 			{
 				label: "Well Earned",
-				sublabel: "My iOS app: earn your screen time",
+				sublabel: "Earn your screen time",
 				url: "https://apps.apple.com/us/app/well-earned-earn-screen-time/id6757367210",
 				logo: "/well-earned-logo.png",
 			},
 			{
 				label: "Asymmetrix",
-				sublabel: "AI stock research: find 10x stocks early",
+				sublabel: "AI research to find 10x stocks",
 				url: "https://asymmetrix.xyz",
 				logo: "/asymmetrix-logo.png",
+			},
+			{
+				label: "Creatorify",
+				sublabel: "Marketplace for X creators & brands",
+				url: "https://creatorify.io",
+				icon: "store",
 			},
 			{
 				label: "Podcast",
@@ -92,7 +98,7 @@ const INFO = {
 			},
 			{
 				label: "Work with me",
-				sublabel: "Have expertise or an audience? Let's build your product.",
+				sublabel: "Let's build your product",
 				url: "https://linkedin.com/in/pavan-khiani",
 				icon: "linkedin",
 				primary: true,
@@ -103,6 +109,7 @@ const INFO = {
 			{ label: "X", icon: "x", url: "https://x.com/pavan_khi" },
 			{ label: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/pavan-khiani" },
 			{ label: "GitHub", icon: "github", url: "https://github.com/pkhiani" },
+			{ label: "YouTube", icon: "youtube", url: "https://youtube.com/@pavankhiani" },
 		],
 	},
 
