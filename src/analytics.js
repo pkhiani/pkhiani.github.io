@@ -19,6 +19,11 @@
  *   3. the referrer (the site the visitor clicked from)
  *   4. what we saw earlier in this session ("direct" otherwise)
  *
+ * Page views are sent from here too (the script tag has
+ * data-auto-pageview="false"), so the referrer can be corrected. Meta routes
+ * Instagram clicks through facebook.com / m.facebook.com / l.facebook.com,
+ * which Umami's Referrers report would otherwise show as Facebook.
+ *
  * Two layers for clicks:
  *  1. trackProps() puts Umami's data-umami-event attributes on a link.
  *     Umami's own script records those, and for links that open in the same
@@ -171,6 +176,26 @@ export const getSource = () => {
 	return cachedSource;
 };
 
+const META_HOSTS = /(^|\.)(facebook\.com|fb\.com|fb\.me|instagram\.com)$/;
+const INSTAGRAM_REFERRER = "https://l.instagram.com/";
+
+/**
+ * Instagram hands clicks to Meta's redirect domains, so the referrer often
+ * says Facebook. When we know the visit is from Instagram and the referrer
+ * is empty or one of Meta's domains, report Instagram instead. Any other
+ * referrer (t.co, google, ...) is left alone.
+ */
+export const correctedReferrer = (source, referrer = "") => {
+	if (source !== "instagram") return referrer;
+	if (!referrer) return INSTAGRAM_REFERRER;
+	try {
+		const host = new URL(referrer).hostname.toLowerCase();
+		return META_HOSTS.test(host) ? INSTAGRAM_REFERRER : referrer;
+	} catch (e) {
+		return referrer;
+	}
+};
+
 const eventName = (label) => `link: ${label}`.slice(0, MAX_NAME);
 
 export const trackProps = (label, { location, url } = {}) => {
@@ -202,6 +227,19 @@ export const track = (name, data) => {
 	}
 };
 
+const trackPageview = () => {
+	try {
+		whenUmami((umami) =>
+			umami.track((props) => ({
+				...props,
+				referrer: correctedReferrer(getSource(), props.referrer),
+			}))
+		);
+	} catch (e) {
+		// Analytics must never break the site.
+	}
+};
+
 const trackVisit = () => {
 	const KEY = "pk-visit-tracked";
 	try {
@@ -222,6 +260,7 @@ export const initClickTracking = () => {
 	if (initialised || typeof document === "undefined") return;
 	initialised = true;
 
+	trackPageview();
 	trackVisit();
 
 	document.addEventListener(
