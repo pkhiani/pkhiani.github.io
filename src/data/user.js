@@ -68,7 +68,7 @@ const INFO = {
 		items: [
 			{
 				label: "Well Earned",
-				sublabel: "My iOS app: earn your screen time",
+				sublabel: "Earn your screen time",
 				url: "https://apps.apple.com/us/app/well-earned-earn-screen-time/id6757367210",
 				logo: "/well-earned-logo.png",
 			},
