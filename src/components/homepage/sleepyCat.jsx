@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
-const SLEEPING_SRC = "laptop-cat-sleeping.png"; // illustration without the Zs
-const FALLBACK_SRC = "laptop cat.png"; // original, Zs drawn in
+const SLEEPING_SRC = "laptop-cat-sleeping-tabby.png"; // illustration without the Zs
+const FALLBACK_SRC = "laptop-cat-tabby.png"; // original, Zs drawn in
 
 const ALT =
 	"Illustration of Pavan Khiani at a desk with a cat sleeping on his laptop";
