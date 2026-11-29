@@ -50,6 +50,13 @@ const Links = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		// Tint the phone's status bar / browser chrome to match the gradient
+		const meta = document.querySelector('meta[name="theme-color"]');
+		const previous = meta && meta.getAttribute("content");
+		if (meta) meta.setAttribute("content", "#ece9fe");
+		return () => {
+			if (meta && previous) meta.setAttribute("content", previous);
+		};
 	}, []);
 
 	return (
