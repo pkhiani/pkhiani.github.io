@@ -80,7 +80,7 @@ const INFO = {
 			},
 			{
 				label: "Creatorify",
-				sublabel: "Marketplace for X creators",
+				sublabel: "Marketplace for X creators & brands",
 				url: "https://creatorify.io",
 				icon: "store",
 			},
