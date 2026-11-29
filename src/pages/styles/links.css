@@ -1,6 +1,7 @@
 @import "../../data/styles.css";
 
 .links-page {
+	position: relative;
 	min-height: 100vh;
 	min-height: 100dvh;
 	/* Linktree's periwinkle-to-orchid, at about 38% strength */
@@ -193,4 +194,62 @@ html.links-active body {
 .links-btn--primary .links-btn-sublabel,
 .links-btn--primary .links-btn-chevron {
 	color: #d4d4d8;
+}
+
+.links-share {
+	position: absolute;
+	z-index: 2; /* above the header, which is full width and animates in */
+	top: max(10px, env(safe-area-inset-top));
+	right: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.55);
+	color: var(--primary-color);
+	font-size: 17px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.links-share:hover,
+.links-share:focus-visible {
+	background-color: rgba(255, 255, 255, 0.85);
+}
+
+.links-share:active {
+	transform: scale(0.94);
+}
+
+.links-share:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
+/* Appears under the share button, in the empty corner beside the photo */
+.links-toast {
+	position: fixed;
+	z-index: 3;
+	top: calc(max(10px, env(safe-area-inset-top)) + 52px);
+	right: 12px;
+	transform: translateY(-6px);
+	padding: 8px 14px;
+	border-radius: 999px;
+	background-color: var(--primary-color);
+	color: white;
+	font-size: 13px;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.links-toast:not(:empty) {
+	opacity: 1;
+	transform: none;
 }
