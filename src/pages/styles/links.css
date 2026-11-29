@@ -253,3 +253,10 @@ html.links-active body {
 	opacity: 1;
 	transform: none;
 }
+
+/* The cat sits well below the fold, so it only shows up if you scroll */
+.links-cat {
+	width: min(300px, 80vw);
+	margin: 280px auto 0;
+	padding-bottom: 24px;
+}
