@@ -1,6 +1,7 @@
 import React from "react";
 
 import INFO from "../../data/user";
+import { trackProps } from "../../analytics";
 
 import "./styles/services.css";
 
@@ -37,6 +38,10 @@ const Services = () => {
 					href={INFO.socials.linkedin}
 					target="_blank"
 					rel="noreferrer"
+					{...trackProps("Work with me (LinkedIn)", {
+						location: "homepage services",
+						url: INFO.socials.linkedin,
+					})}
 				>
 					{cta.linkText}
 				</a>

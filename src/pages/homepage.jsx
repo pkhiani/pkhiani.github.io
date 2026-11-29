@@ -17,23 +17,14 @@ import AllProjects from "../components/projects/allProjects";
 import SleepyCat from "../components/homepage/sleepyCat";
 import Reveal from "../components/common/reveal";
 
+import { faXTwitter } from "../components/common/icons";
+import { trackProps } from "../analytics";
+
 import INFO from "../data/user";
 import SEO from "../data/seo";
 
 import "./styles/homepage.css";
 
-// Font Awesome 6.4.0 has no X logo, so it is defined here (FA's faXTwitter path)
-const faXTwitter = {
-	prefix: "fab",
-	iconName: "x-twitter",
-	icon: [
-		512,
-		512,
-		[],
-		"e61b",
-		"M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z",
-	],
-};
 
 const Homepage = () => {
 	const [stayLogo, setStayLogo] = useState(false);
@@ -124,6 +115,10 @@ const Homepage = () => {
 								target="_blank"
 								rel="noreferrer"
 								aria-label="Medium"
+								{...trackProps("Medium", {
+									location: "homepage socials",
+									url: INFO.socials.medium,
+								})}
 							>
 								<FontAwesomeIcon
 									icon={faMedium}
@@ -135,6 +130,10 @@ const Homepage = () => {
 								target="_blank"
 								rel="noreferrer"
 								aria-label="Spotify"
+								{...trackProps("Spotify", {
+									location: "homepage socials",
+									url: INFO.socials.spotify,
+								})}
 							>
 								<FontAwesomeIcon
 									icon={faSpotify}
@@ -146,6 +145,10 @@ const Homepage = () => {
 								target="_blank"
 								rel="noreferrer"
 								aria-label="X"
+								{...trackProps("X", {
+									location: "homepage socials",
+									url: INFO.socials.twitter,
+								})}
 							>
 								<FontAwesomeIcon
 									icon={faXTwitter}
@@ -157,6 +160,10 @@ const Homepage = () => {
 								target="_blank"
 								rel="noreferrer"
 								aria-label="LinkedIn"
+								{...trackProps("LinkedIn", {
+									location: "homepage socials",
+									url: INFO.socials.linkedin,
+								})}
 							>
 								<FontAwesomeIcon
 									icon={faLinkedin}
@@ -168,6 +175,10 @@ const Homepage = () => {
 								target="_blank"
 								rel="noreferrer"
 								aria-label="GitHub"
+								{...trackProps("GitHub", {
+									location: "homepage socials",
+									url: INFO.socials.github,
+								})}
 							>
 								<FontAwesomeIcon
 									icon={faGithub}

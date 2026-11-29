@@ -57,6 +57,69 @@ const INFO = {
 		},
 	},
 
+	// Link-in-bio page at /links (replaces Linktree).
+	// Order here is the order on the page. Every click is tracked in Umami
+	// as an event named "link: <label>". To add a link, copy a line.
+	// Optional fields: sublabel (small grey text), logo (image in /public),
+	// icon (one of: linkedin, x, github, medium, spotify, instagram,
+	// youtube, tiktok, mail, web), primary: true (dark highlighted button).
+	links: {
+		bio: "Product manager. I help experts and creators build products people pay for.",
+		items: [
+			{
+				label: "Work with me",
+				sublabel: "Have expertise or an audience? Let's build your product.",
+				url: "https://linkedin.com/in/pavan-khiani",
+				icon: "linkedin",
+				primary: true,
+			},
+			{
+				label: "Well Earned",
+				sublabel: "My iOS app: earn your screen time",
+				url: "https://apps.apple.com/us/app/well-earned-earn-screen-time/id6757367210",
+				logo: "/well-earned-logo.png",
+			},
+			{
+				label: "Asymmetrix",
+				sublabel: "AI stock research: find 10x stocks early",
+				url: "https://asymmetrix.xyz",
+				logo: "/asymmetrix-logo.png",
+			},
+			{
+				label: "PM Prep",
+				sublabel: "Practice for product manager interviews",
+				url: "https://pmprep.xyz/",
+				logo: "/pmprep-logo.png",
+			},
+			{
+				label: "Podcast",
+				sublabel: "Listen on Spotify",
+				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
+				icon: "spotify",
+			},
+			{
+				label: "Writing",
+				sublabel: "Articles on Medium",
+				url: "https://pkhiani.medium.com/",
+				icon: "medium",
+			},
+			{
+				label: "My website",
+				sublabel: "pavankhiani.xyz",
+				url: "/",
+				icon: "web",
+			},
+		],
+		// Small icon row under the bio
+		socials: [
+			{ label: "X", icon: "x", url: "https://x.com/pavan_khi" },
+			{ label: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/pavan-khiani" },
+			{ label: "GitHub", icon: "github", url: "https://github.com/pkhiani" },
+			{ label: "Medium", icon: "medium", url: "https://pkhiani.medium.com/" },
+			{ label: "Spotify", icon: "spotify", url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f" },
+		],
+	},
+
 	projectsTitle: "Products I've shipped",
 
 	work: {
