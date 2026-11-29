@@ -50,11 +50,13 @@ const Links = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		// Tint the phone's status bar / browser chrome to match the gradient
+		// Paint the page behind the status bar and overscroll area too
+		document.documentElement.classList.add("links-active");
 		const meta = document.querySelector('meta[name="theme-color"]');
 		const previous = meta && meta.getAttribute("content");
 		if (meta) meta.setAttribute("content", "#d9d3fc");
 		return () => {
+			document.documentElement.classList.remove("links-active");
 			if (meta && previous) meta.setAttribute("content", previous);
 		};
 	}, []);
@@ -103,9 +105,6 @@ const Links = () => {
 						))}
 					</ul>
 
-					<footer className="links-footer">
-						© {new Date().getFullYear()} {INFO.main.fullName}
-					</footer>
 				</div>
 			</main>
 		</React.Fragment>
