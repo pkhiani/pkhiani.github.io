@@ -53,7 +53,7 @@ const Links = () => {
 		// Tint the phone's status bar / browser chrome to match the gradient
 		const meta = document.querySelector('meta[name="theme-color"]');
 		const previous = meta && meta.getAttribute("content");
-		if (meta) meta.setAttribute("content", "#e6e2fd");
+		if (meta) meta.setAttribute("content", "#d9d3fc");
 		return () => {
 			if (meta && previous) meta.setAttribute("content", previous);
 		};
