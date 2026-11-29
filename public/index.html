@@ -65,7 +65,11 @@
 			defer
 			src="https://cloud.umami.is/script.js"
 			data-website-id="09e6d12b-871d-4662-aea9-7ec85fb0bd86"
+			data-auto-pageview="false"
 		></script>
+		<!-- data-auto-pageview="false": the page view is sent from
+		     src/analytics.js instead, so it can fix up the referrer (Instagram
+		     clicks otherwise show as facebook.com / m.facebook.com). -->
 	</head>
 	<body>
 		<noscript>You need to enable JavaScript to run this app.</noscript>
