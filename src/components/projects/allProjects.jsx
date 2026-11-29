@@ -18,6 +18,7 @@ const AllProjects = () => {
 				>
 					<Project
 						logo={project.logo}
+						icon={project.icon}
 						title={project.title}
 						description={project.description}
 						linkText={project.linkText}

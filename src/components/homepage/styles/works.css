@@ -19,13 +19,15 @@
 	align-items: center;
 	gap: 15px;
 	padding: 20px 25px;
-	border: 1px solid var(--quaternary-color);
+	border: 0;
 	border-radius: 20px;
+	background-color: white;
+	box-shadow: 0 1px 3px rgba(80, 60, 160, 0.08);
 	transition: background-color 0.3s ease-in-out;
 }
 
 .work:hover {
-	background-color: #fafafa;
+	background-color: #faf8ff;
 }
 
 .work-logo {
