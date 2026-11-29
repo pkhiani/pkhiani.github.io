@@ -8,9 +8,9 @@
 	background: linear-gradient(180deg, #d9d3fc 0%, #dccdf7 55%, #dec6f2 100%);
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: flex-start;
 	box-sizing: border-box;
-	padding: max(20px, env(safe-area-inset-top)) 16px
+	padding: max(16px, env(safe-area-inset-top)) 16px
 		max(16px, env(safe-area-inset-bottom));
 	font-family: var(--primary-font);
 }
@@ -36,8 +36,8 @@ html.links-active body {
 }
 
 .links-avatar {
-	width: 72px;
-	height: 72px;
+	width: 88px;
+	height: 88px;
 	border-radius: 50%;
 	box-shadow: 0 3px 10px rgba(80, 60, 160, 0.18);
 	object-fit: cover;
@@ -46,16 +46,17 @@ html.links-active body {
 .links-name {
 	margin-top: 10px;
 	color: var(--primary-color);
-	font-size: 20px;
+	font-size: 24px;
 	font-weight: 700;
 }
 
 .links-bio {
 	margin: 4px 0 0;
-	max-width: 340px;
+	max-width: 360px;
 	color: var(--secondary-color);
-	font-size: 14px;
-	line-height: 20px;
+	font-size: 16px;
+	line-height: 22px;
+	text-wrap: balance;
 }
 
 .links-socials {
@@ -92,6 +93,11 @@ html.links-active body {
 	margin: 14px 0 0;
 	padding: 0;
 	list-style: none;
+}
+
+/* a little extra space between groups: apps, content, work with me */
+.links-gap {
+	margin-top: 8px;
 }
 
 .links-btn {

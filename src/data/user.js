@@ -62,9 +62,10 @@ const INFO = {
 	// as an event named "link: <label>". To add a link, copy a line.
 	// Optional fields: sublabel (small grey text), logo (image in /public),
 	// icon (one of: linkedin, x, github, medium, spotify, instagram,
-	// youtube, tiktok, mail, web), primary: true (dark highlighted button).
+	// youtube, tiktok, mail, web, store), primary: true (dark highlighted
+	// button), gapBefore: true (a little extra space above, to group links).
 	links: {
-		bio: "Product manager. I help experts and creators build products people pay for.",
+		bio: "Product Manager building AI systems for experts & creators",
 		items: [
 			{
 				label: "Well Earned",
@@ -86,6 +87,7 @@ const INFO = {
 			},
 			{
 				label: "Podcast",
+				gapBefore: true,
 				sublabel: "Listen on Spotify",
 				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
 				icon: "spotify",
@@ -98,6 +100,7 @@ const INFO = {
 			},
 			{
 				label: "Work with me",
+				gapBefore: true,
 				sublabel: "Let's build your product",
 				url: "https://linkedin.com/in/pavan-khiani",
 				icon: "linkedin",

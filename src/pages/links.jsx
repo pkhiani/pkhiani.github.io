@@ -13,9 +13,9 @@ import "./styles/links.css";
 const LOCATION = "links page";
 
 const LinkButton = ({ item }) => {
-	const { label, sublabel, url, logo, icon, primary } = item;
+	const { label, sublabel, url, logo, icon, primary, gapBefore } = item;
 	return (
-		<li>
+		<li className={gapBefore ? "links-gap" : undefined}>
 			<a
 				className={primary ? "links-btn links-btn--primary" : "links-btn"}
 				href={url}
