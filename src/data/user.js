@@ -103,6 +103,7 @@ const INFO = {
 			{ label: "X", icon: "x", url: "https://x.com/pavan_khi" },
 			{ label: "LinkedIn", icon: "linkedin", url: "https://linkedin.com/in/pavan-khiani" },
 			{ label: "GitHub", icon: "github", url: "https://github.com/pkhiani" },
+			{ label: "YouTube", icon: "youtube", url: "https://youtube.com/@pavankhiani" },
 		],
 	},
 
