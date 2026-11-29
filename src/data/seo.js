@@ -1,9 +1,9 @@
 const SEO = [
 	{
 		page: "home",
-		title: "Pavan Khiani | Product Builder for Experts & Creators",
+		title: "Pavan Khiani | Product Manager for Experts & Creators",
 		description:
-			"Pavan Khiani is a product manager who helps industry experts and creators turn their knowledge and audience into monetizable products. Anyone can vibe code an app; knowing what to build and how to make money from it is the hard part.",
+			"Pavan Khiani is a product manager building AI systems for industry experts and creators. Anyone can vibe code an app; knowing what to build and how to make money from it is the hard part.",
 		keywords: [
 			"Pavan",
 			"Pavan K",
