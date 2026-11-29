@@ -162,6 +162,13 @@ const Links = () => {
 
 					{/* Easter egg, well below the fold: scroll down to find the snoring cat */}
 					<Reveal className="links-cat">
+						{/* Speech bubble: the Bitmoji hushing the visitor */}
+						<span
+							className="links-cat-bubble reveal-child"
+							style={{ "--reveal-delay": "600ms" }}
+						>
+							Shh, he&apos;s sleeping
+						</span>
 						<SleepyCat
 							lazy
 							onPoke={() =>
