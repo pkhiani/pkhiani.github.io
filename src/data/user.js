@@ -79,12 +79,6 @@ const INFO = {
 				logo: "/asymmetrix-logo.png",
 			},
 			{
-				label: "PM Prep",
-				sublabel: "Practice for product manager interviews",
-				url: "https://pmprep.xyz/",
-				logo: "/pmprep-logo.png",
-			},
-			{
 				label: "Podcast",
 				sublabel: "Listen on Spotify",
 				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
