@@ -9,6 +9,8 @@ import {
 import INFO from "../data/user";
 import SEO from "../data/seo";
 import { iconFor } from "../components/common/icons";
+import Reveal from "../components/common/reveal";
+import SleepyCat from "../components/homepage/sleepyCat";
 import { track, trackProps } from "../analytics";
 
 import "./styles/links.css";
@@ -158,6 +160,22 @@ const Links = () => {
 						))}
 					</ul>
 
+					{/* Easter egg, well below the fold: scroll down to find the snoring cat */}
+					<Reveal className="links-cat">
+						{/* Speech bubble: the Bitmoji hushing the visitor */}
+						<span
+							className="links-cat-bubble reveal-child"
+							style={{ "--reveal-delay": "600ms" }}
+						>
+							Shh, he&apos;s sleeping
+						</span>
+						<SleepyCat
+							lazy
+							onPoke={() =>
+								track("easter egg: cat poked", { location: LOCATION })
+							}
+						/>
+					</Reveal>
 				</div>
 			</main>
 		</React.Fragment>

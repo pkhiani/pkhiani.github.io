@@ -23,7 +23,7 @@ function webglAvailable() {
  * lazily once the page is idle), and poking the cat pops them.
  * Without WebGL it falls back to the original image with the Zs baked in.
  */
-const SleepyCat = () => {
+const SleepyCat = ({ lazy = false, onPoke }) => {
 	const wrapperRef = useRef(null);
 	const canvasRef = useRef(null);
 	const sceneRef = useRef(null);
@@ -77,23 +77,45 @@ const SleepyCat = () => {
 		const idle =
 			window.requestIdleCallback || ((cb) => window.setTimeout(cb, 300));
 		const cancelIdle = window.cancelIdleCallback || window.clearTimeout;
-		const handle = idle(() => {
-			load().catch(() => !cancelled && setMode("fallback"));
-		});
+		let handle;
+		let lazyObserver;
+		const begin = () => {
+			handle = idle(() => {
+				load().catch(() => !cancelled && setMode("fallback"));
+			});
+		};
+
+		// With `lazy`, wait until the cat is close to the screen before loading
+		// the 3D code (used where the cat sits far below the fold).
+		if (lazy && "IntersectionObserver" in window) {
+			lazyObserver = new IntersectionObserver(
+				([entry]) => {
+					if (!entry.isIntersecting) return;
+					lazyObserver.disconnect();
+					begin();
+				},
+				{ rootMargin: "0px" }
+			);
+			lazyObserver.observe(wrapperRef.current);
+		} else {
+			begin();
+		}
 
 		return () => {
 			cancelled = true;
-			cancelIdle(handle);
+			if (lazyObserver) lazyObserver.disconnect();
+			if (handle !== undefined) cancelIdle(handle);
 			document.removeEventListener("visibilitychange", onVisibility);
 			if (observer) observer.disconnect();
 			if (resizeObserver) resizeObserver.disconnect();
 			if (sceneRef.current) sceneRef.current.dispose();
 			sceneRef.current = null;
 		};
-	}, []);
+	}, [lazy]);
 
 	const poke = () => {
 		if (sceneRef.current) sceneRef.current.poke();
+		if (onPoke) onPoke();
 	};
 
 	return (
