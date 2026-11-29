@@ -198,13 +198,16 @@ export const correctedReferrer = (source, referrer = "") => {
 
 const eventName = (label) => `link: ${label}`.slice(0, MAX_NAME);
 
+// Email addresses are not worth logging with every click: record "mailto".
+const loggableUrl = (url) => (/^mailto:/i.test(url) ? "mailto" : url);
+
 export const trackProps = (label, { location, url } = {}) => {
 	const props = {
 		"data-umami-event": eventName(label),
 		"data-umami-event-source": getSource(),
 	};
 	if (location) props["data-umami-event-location"] = location;
-	if (url) props["data-umami-event-url"] = url;
+	if (url) props["data-umami-event-url"] = loggableUrl(url);
 	return props;
 };
 
@@ -283,7 +286,7 @@ export const initClickTracking = () => {
 				url.hostname;
 			track(eventName(label), {
 				location: window.location.pathname,
-				url: url.href,
+				url: loggableUrl(url.href),
 			});
 		},
 		true

@@ -12,6 +12,7 @@ import { iconFor } from "../components/common/icons";
 import Reveal from "../components/common/reveal";
 import SleepyCat from "../components/homepage/sleepyCat";
 import { track, trackProps } from "../analytics";
+import { openEmail } from "../contact";
 
 import "./styles/links.css";
 
@@ -21,33 +22,51 @@ const LOCATION = "links page";
 const SHARE_URL = `${INFO.main.url}/?utm_source=share`;
 
 const LinkButton = ({ item }) => {
-	const { label, sublabel, url, logo, icon, primary, gapBefore } = item;
+	const { label, sublabel, url, logo, icon, primary, gapBefore, email } = item;
+	const className = primary ? "links-btn links-btn--primary" : "links-btn";
+	const content = (
+		<React.Fragment>
+			<span className="links-btn-media" aria-hidden="true">
+				{logo ? (
+					<img src={logo} alt="" />
+				) : (
+					<FontAwesomeIcon icon={iconFor(icon)} />
+				)}
+			</span>
+			<span className="links-btn-text">
+				<span className="links-btn-label">{label}</span>
+				{sublabel && (
+					<span className="links-btn-sublabel">{sublabel}</span>
+				)}
+			</span>
+			<FontAwesomeIcon
+				className="links-btn-chevron"
+				icon={faChevronRight}
+				aria-hidden="true"
+			/>
+		</React.Fragment>
+	);
+
 	return (
 		<li className={gapBefore ? "links-gap" : undefined}>
-			<a
-				className={primary ? "links-btn links-btn--primary" : "links-btn"}
-				href={url}
-				{...trackProps(label, { location: LOCATION, url })}
-			>
-				<span className="links-btn-media" aria-hidden="true">
-					{logo ? (
-						<img src={logo} alt="" />
-					) : (
-						<FontAwesomeIcon icon={iconFor(icon)} />
-					)}
-				</span>
-				<span className="links-btn-text">
-					<span className="links-btn-label">{label}</span>
-					{sublabel && (
-						<span className="links-btn-sublabel">{sublabel}</span>
-					)}
-				</span>
-				<FontAwesomeIcon
-					className="links-btn-chevron"
-					icon={faChevronRight}
-					aria-hidden="true"
-				/>
-			</a>
+			{email ? (
+				<button
+					type="button"
+					className={className}
+					onClick={openEmail}
+					{...trackProps(label, { location: LOCATION, url: "mailto:" })}
+				>
+					{content}
+				</button>
+			) : (
+				<a
+					className={className}
+					href={url}
+					{...trackProps(label, { location: LOCATION, url })}
+				>
+					{content}
+				</a>
+			)}
 		</li>
 	);
 };

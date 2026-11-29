@@ -16,6 +16,13 @@ const INFO = {
 		],
 	},
 
+	// Email is stored in two parts and only put together when someone taps an
+	// email button, so the full address never appears in the page or its code
+	// (where spam crawlers look for it).
+	contact: {
+		email: ["pavan.khiani", "gmail.com"],
+	},
+
 	socials: {
 		github: "https://github.com/pkhiani",
 		linkedin: "https://linkedin.com/in/pavan-khiani",
@@ -53,7 +60,7 @@ const INFO = {
 		],
 		cta: {
 			text: "Have expertise or an audience? Let's build your product.",
-			linkText: "Message me on LinkedIn",
+			linkText: "Email me",
 		},
 	},
 
@@ -63,7 +70,8 @@ const INFO = {
 	// Optional fields: sublabel (small grey text), logo (image in /public),
 	// icon (one of: linkedin, x, github, medium, spotify, instagram,
 	// youtube, tiktok, mail, web, store), primary: true (dark highlighted
-	// button), gapBefore: true (a little extra space above, to group links).
+	// button), gapBefore: true (a little extra space above, to group links),
+	// email: true (opens an email instead of a link; no url needed).
 	links: {
 		bio: "Product Manager building AI systems for experts & creators",
 		items: [
@@ -102,8 +110,8 @@ const INFO = {
 				label: "Work with me",
 				gapBefore: true,
 				sublabel: "Let's build your product",
-				url: "https://linkedin.com/in/pavan-khiani",
-				icon: "linkedin",
+				email: true, // opens an email to contact.email (see above)
+				icon: "mail",
 				primary: true,
 			},
 		],

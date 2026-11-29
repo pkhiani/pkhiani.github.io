@@ -2,6 +2,7 @@ import React from "react";
 
 import INFO from "../../data/user";
 import { trackProps } from "../../analytics";
+import { openEmail } from "../../contact";
 
 import "./styles/services.css";
 
@@ -33,18 +34,17 @@ const Services = () => {
 
 			<div className="services-cta">
 				<div className="services-cta-text">{cta.text}</div>
-				<a
+				<button
+					type="button"
 					className="services-cta-link"
-					href={INFO.socials.linkedin}
-					target="_blank"
-					rel="noreferrer"
-					{...trackProps("Work with me (LinkedIn)", {
+					onClick={openEmail}
+					{...trackProps("Work with me (email)", {
 						location: "homepage services",
-						url: INFO.socials.linkedin,
+						url: "mailto:",
 					})}
 				>
 					{cta.linkText}
-				</a>
+				</button>
 			</div>
 		</div>
 	);
