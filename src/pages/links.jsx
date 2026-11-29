@@ -1,16 +1,22 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import {
+	faArrowUpFromBracket,
+	faChevronRight,
+} from "@fortawesome/free-solid-svg-icons";
 
 import INFO from "../data/user";
 import SEO from "../data/seo";
 import { iconFor } from "../components/common/icons";
-import { trackProps } from "../analytics";
+import { track, trackProps } from "../analytics";
 
 import "./styles/links.css";
 
 const LOCATION = "links page";
+
+// Links shared from here are tagged so Umami can show how many visits they bring
+const SHARE_URL = `${INFO.main.url}/?utm_source=share`;
 
 const LinkButton = ({ item }) => {
 	const { label, sublabel, url, logo, icon, primary, gapBefore } = item;
@@ -47,6 +53,41 @@ const LinkButton = ({ item }) => {
 const Links = () => {
 	const { bio, items, socials } = INFO.links;
 	const home = SEO.find((item) => item.page === "home");
+	const [toast, setToast] = useState("");
+	const toastTimer = useRef(null);
+
+	const flash = (message) => {
+		setToast(message);
+		window.clearTimeout(toastTimer.current);
+		toastTimer.current = window.setTimeout(() => setToast(""), 2200);
+	};
+
+	const copyLink = async () => {
+		try {
+			await navigator.clipboard.writeText(SHARE_URL);
+			flash("Link copied");
+		} catch (e) {
+			flash("Couldn't copy the link");
+		}
+	};
+
+	const share = async () => {
+		track("share: tapped", { location: LOCATION });
+		if (!navigator.share) {
+			copyLink();
+			return;
+		}
+		try {
+			await navigator.share({
+				title: INFO.main.fullName,
+				text: bio,
+				url: SHARE_URL,
+			});
+		} catch (e) {
+			// Closing the share sheet is not an error; anything else, copy instead.
+			if (e && e.name !== "AbortError") copyLink();
+		}
+	};
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -56,6 +97,7 @@ const Links = () => {
 		const previous = meta && meta.getAttribute("content");
 		if (meta) meta.setAttribute("content", "#d9d3fc");
 		return () => {
+			window.clearTimeout(toastTimer.current);
 			document.documentElement.classList.remove("links-active");
 			if (meta && previous) meta.setAttribute("content", previous);
 		};
@@ -69,6 +111,17 @@ const Links = () => {
 			</Helmet>
 
 			<main className="links-page">
+				<button
+					type="button"
+					className="links-share"
+					onClick={share}
+					aria-label="Share this page"
+				>
+					<FontAwesomeIcon icon={faArrowUpFromBracket} />
+				</button>
+				<div className="links-toast" role="status" aria-live="polite">
+					{toast}
+				</div>
 				<div className="links-inner">
 					<header className="links-header hero-enter">
 						<img
