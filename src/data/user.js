@@ -91,7 +91,7 @@ const INFO = {
 				label: "Creatorify",
 				sublabel: "Marketplace for X creators & brands",
 				url: "https://creatorify.io",
-				icon: "store",
+				logo: "/creatorify-logo.png",
 			},
 			{
 				label: "Podcast",
@@ -176,7 +176,7 @@ const INFO = {
 			description: "Marketplace for X creators & brands",
 			about:
 				"Performance marketplace where brands discover X creators, launch campaigns, and measure the revenue they generate.",
-			icon: "store",
+			logo: "/creatorify-logo.png",
 			linkText: "View Project",
 			link: "https://creatorify.io",
 		},
