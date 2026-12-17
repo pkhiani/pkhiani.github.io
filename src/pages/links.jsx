@@ -22,8 +22,15 @@ const LOCATION = "links page";
 const SHARE_URL = `${INFO.main.url}/?utm_source=share`;
 
 const LinkButton = ({ item }) => {
-	const { label, sublabel, url, logo, icon, primary, gapBefore, email } = item;
-	const className = primary ? "links-btn links-btn--primary" : "links-btn";
+	const { label, sublabel, url, logo, icon, primary, gapBefore, email, compact } =
+		item;
+	const className = [
+		"links-btn",
+		primary && "links-btn--primary",
+		compact && "links-btn--compact",
+	]
+		.filter(Boolean)
+		.join(" ");
 	const content = (
 		<React.Fragment>
 			<span className="links-btn-media" aria-hidden="true">

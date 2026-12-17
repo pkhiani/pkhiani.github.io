@@ -71,7 +71,8 @@ const INFO = {
 	// icon (one of: linkedin, x, github, medium, spotify, instagram,
 	// youtube, tiktok, mail, web, store), primary: true (dark highlighted
 	// button), gapBefore: true (a little extra space above, to group links),
-	// email: true (opens an email instead of a link; no url needed).
+	// email: true (opens an email instead of a link; no url needed),
+	// compact: true (a slimmer row, meant for links with no sublabel).
 	links: {
 		bio: "Product Manager building AI systems for experts & creators",
 		items: [
@@ -94,22 +95,28 @@ const INFO = {
 				logo: "/creatorify-logo.png",
 			},
 			{
+				label: "Prosper Jobs",
+				sublabel: "AI recruitment, ranked shortlists",
+				url: "https://prosperjobs.io",
+				logo: "/prosperjobs-logo.png",
+			},
+			{
 				label: "Podcast",
 				gapBefore: true,
-				sublabel: "Listen on Spotify",
+				compact: true,
 				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
 				icon: "spotify",
 			},
 			{
 				label: "Writing",
-				sublabel: "Articles on Medium",
+				compact: true,
 				url: "https://pkhiani.medium.com/",
 				icon: "medium",
 			},
 			{
 				label: "Work with me",
 				gapBefore: true,
-				sublabel: "Let's build your product",
+				compact: true,
 				email: true, // opens an email to contact.email (see above)
 				icon: "mail",
 				primary: true,

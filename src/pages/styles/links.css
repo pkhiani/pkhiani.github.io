@@ -19,7 +19,7 @@
 	flex-direction: column;
 	justify-content: flex-start;
 	box-sizing: border-box;
-	padding: max(16px, env(safe-area-inset-top))
+	padding: max(12px, env(safe-area-inset-top))
 		max(16px, env(safe-area-inset-right))
 		max(16px, env(safe-area-inset-bottom))
 		max(16px, env(safe-area-inset-left));
@@ -100,7 +100,7 @@ html.links-active body {
 .links-list {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 8px;
 	margin: 14px 0 0;
 	padding: 0;
 	list-style: none;
@@ -136,6 +136,19 @@ button.links-btn {
 	text-align: left;
 	cursor: pointer;
 	appearance: none;
+}
+
+/* slimmer rows for links that have no sublabel */
+.links-btn--compact {
+	min-height: 46px;
+	padding: 6px 14px;
+}
+
+.links-btn--compact .links-btn-media {
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	font-size: 15px;
 }
 
 .links-btn:hover {
