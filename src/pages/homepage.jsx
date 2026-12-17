@@ -9,7 +9,6 @@ import {
 	faSpotify,
 	faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
-import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
 import Logo from "../components/common/logo";
 import Footer from "../components/common/footer";
@@ -19,7 +18,7 @@ import AllProjects from "../components/projects/allProjects";
 import SleepyCat from "../components/homepage/sleepyCat";
 import Reveal from "../components/common/reveal";
 
-import { faXTwitter, iconFor } from "../components/common/icons";
+import { faXTwitter } from "../components/common/icons";
 import { trackProps } from "../analytics";
 
 import INFO from "../data/user";
@@ -202,42 +201,6 @@ const Homepage = () => {
 									className="homepage-social-icon"
 								/>
 							</a>
-						</div>
-
-						<div className="homepage-links hero-enter hero-enter--3">
-							{INFO.homepage.links.map((link) => {
-								const url = INFO.socials[link.social];
-								return (
-									<a
-										key={link.label}
-										className="homepage-link-card"
-										href={url}
-										target="_blank"
-										rel="noreferrer"
-										{...trackProps(link.label, {
-											location: "homepage links",
-											url,
-										})}
-									>
-										<span className="homepage-link-card-icon" aria-hidden="true">
-											<FontAwesomeIcon icon={iconFor(link.icon)} />
-										</span>
-										<span className="homepage-link-card-text">
-											<span className="homepage-link-card-label">
-												{link.label}
-											</span>
-											<span className="homepage-link-card-sublabel">
-												{link.sublabel}
-											</span>
-										</span>
-										<FontAwesomeIcon
-											className="homepage-link-card-chevron"
-											icon={faChevronRight}
-											aria-hidden="true"
-										/>
-									</a>
-								);
-							})}
 						</div>
 
 						<div className="homepage-services">
