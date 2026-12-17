@@ -11,6 +11,8 @@
 }
 
 .project a {
+	display: block;
+	height: 100%;
 	text-decoration: none;
 }
 
@@ -24,6 +26,10 @@
 }
 
 .project-container {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	height: 100%;
 	padding: 25px;
 }
 
@@ -69,6 +75,7 @@
 }
 
 .project-link {
+	margin-top: auto; /* keeps "View Project" level across cards */
 	display: flex;
 	align-items: center;
 	color: var(--secondary-color);

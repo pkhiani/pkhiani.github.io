@@ -180,6 +180,15 @@ const INFO = {
 			linkText: "View Project",
 			link: "https://creatorify.io",
 		},
+		{
+			title: "Prosper Jobs",
+			description: "AI recruitment for Thai businesses",
+			about:
+				"AI recruitment for Thai businesses: post a job and get a ranked shortlist of the best applicants first, instead of reading every CV.",
+			logo: "/prosperjobs-logo.png",
+			linkText: "View Project",
+			link: "https://prosperjobs.io",
+		},
 	],
 };
 
