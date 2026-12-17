@@ -204,3 +204,71 @@
 		flex-basis: auto;
 	}
 }
+
+/* ------- link cards under the icons (Spotify, Medium) ------- */
+.homepage-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding-top: 22px;
+}
+
+.homepage-link-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 250px;
+	padding: 10px 18px 10px 12px;
+	border-radius: 16px;
+	background-color: white;
+	box-shadow: 0 1px 3px rgba(80, 60, 160, 0.08);
+	text-decoration: none;
+	transition: background-color 0.2s ease-in-out;
+}
+
+.homepage-link-card:hover {
+	background-color: #faf8ff;
+}
+
+.homepage-link-card-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background-color: #f5f3ff;
+	color: var(--primary-color);
+	font-size: 18px;
+}
+
+.homepage-link-card-text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.homepage-link-card-label {
+	font-family: var(--secondary-font);
+	color: var(--primary-color);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 20px;
+}
+
+.homepage-link-card-sublabel {
+	color: var(--secondary-color);
+	font-size: 13px;
+	line-height: 17px;
+}
+
+.homepage-link-card-chevron {
+	flex-shrink: 0;
+	color: var(--tertiary-color);
+	font-size: 12px;
+}
+
+.homepage-link-card:hover .homepage-link-card-chevron {
+	color: var(--primary-color);
+}

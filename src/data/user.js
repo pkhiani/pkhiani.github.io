@@ -28,10 +28,17 @@ const INFO = {
 		linkedin: "https://linkedin.com/in/pavan-khiani",
 		twitter: "https://x.com/pavan_khi",
 		medium: "https://pkhiani.medium.com/",
-		spotify: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f"
+		spotify: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
+		youtube: "https://youtube.com/@pavankhiani",
 	},
 
 	homepage: {
+		// Link cards under the icon row on the desktop home page. `social` picks
+		// the address from `socials` above.
+		links: [
+			{ label: "Podcast", sublabel: "Listen on Spotify", social: "spotify", icon: "spotify" },
+			{ label: "Writing", sublabel: "Articles on Medium", social: "medium", icon: "medium" },
+		],
 		title: "I help experts and creators build products people pay for.",
 		description:
 			"Anyone can vibe code an app now. Knowing what to build, and how to make money from it, is still the hard part. I'm a product manager who has launched my own AI tools and apps, and I help industry experts and creators turn what they know into real products.",
