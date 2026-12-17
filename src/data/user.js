@@ -21,6 +21,24 @@ const INFO = {
 	// (where spam crawlers look for it).
 	contact: {
 		email: ["pavan.khiani", "gmail.com"],
+		// What the visitor's email app opens with when they tap "Work with me" /
+		// "Email me". They can edit it before sending; the [brackets] are
+		// prompts for them to fill in.
+		subject: "Interested in working together",
+		body: [
+			"Hi Pavan,",
+			"",
+			"I found you through your website and I'd love to chat about working together.",
+			"",
+			"A little about me and what I have in mind:",
+			"[Who you are and what you do]",
+			"[The idea, product or problem you're working on]",
+			"",
+			"Happy to jump on a quick call if it sounds like a fit.",
+			"",
+			"Thanks,",
+			"[Your name]",
+		],
 	},
 
 	socials: {
