@@ -159,6 +159,7 @@ function staticHtml(INFO) {
 		["X", socials.twitter],
 		["Medium", socials.medium],
 		["Spotify", socials.spotify],
+		["YouTube", socials.youtube],
 	]
 		.map(([n, h]) => link(h, n))
 		.join(" · ")}</p></footer>
@@ -194,6 +195,7 @@ ${INFO.work.roles.map((r) => `- ${r.role}, ${r.company} (${r.duration})`).join("
 - [X](${INFO.socials.twitter})
 - [GitHub](${INFO.socials.github})
 - [Medium](${INFO.socials.medium})
+- [YouTube](${INFO.socials.youtube})
 `;
 }
 

@@ -7,6 +7,7 @@ import {
 	faMedium,
 	faLinkedin,
 	faSpotify,
+	faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 
 import Logo from "../components/common/logo";
@@ -182,6 +183,21 @@ const Homepage = () => {
 							>
 								<FontAwesomeIcon
 									icon={faGithub}
+									className="homepage-social-icon"
+								/>
+							</a>
+							<a
+								href={INFO.socials.youtube}
+								target="_blank"
+								rel="noreferrer"
+								aria-label="YouTube"
+								{...trackProps("YouTube", {
+									location: "homepage socials",
+									url: INFO.socials.youtube,
+								})}
+							>
+								<FontAwesomeIcon
+									icon={faYoutube}
 									className="homepage-social-icon"
 								/>
 							</a>
