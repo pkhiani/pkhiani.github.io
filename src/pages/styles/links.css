@@ -48,21 +48,7 @@ html.links-active body {
 	text-align: center;
 }
 
-/* thin periwinkle-to-orchid ring, with a sliver of page between it and the photo */
-.links-avatar-btn::before {
-	content: "";
-	position: absolute;
-	inset: -4px;
-	border-radius: 50%;
-	padding: 1px;
-	background: linear-gradient(145deg, #8f83f0, #c9a4ec 55%, #e3a6d8);
-	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-	-webkit-mask-composite: xor;
-	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-
 .links-avatar-btn {
-	position: relative;
 	display: block;
 	padding: 0;
 	border: 0;
@@ -82,7 +68,10 @@ html.links-active body {
 	width: 88px;
 	height: 88px;
 	border-radius: 50%;
-	box-shadow: 0 8px 20px -6px rgba(80, 60, 160, 0.4);
+	/* a hairline edge that melts into a soft lilac shadow */
+	box-shadow: 0 0 0 0.5px rgba(112, 88, 200, 0.35),
+		0 0 7px rgba(126, 98, 226, 0.4),
+		0 8px 20px -6px rgba(80, 60, 160, 0.4);
 	object-fit: cover;
 }
 
