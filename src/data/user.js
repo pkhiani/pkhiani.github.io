@@ -91,7 +91,8 @@ const INFO = {
 	// youtube, tiktok, mail, web, store), primary: true (dark highlighted
 	// button), gapBefore: true (a little extra space above, to group links),
 	// email: true (opens an email instead of a link; no url needed),
-	// compact: true (a slimmer row, meant for links with no sublabel).
+	// compact: true (a slimmer row, meant for links with no sublabel),
+	// half: true (two in a row marked half share one row, side by side).
 	links: {
 		bio: "Product Manager building AI systems for experts & creators",
 		items: [
@@ -120,15 +121,23 @@ const INFO = {
 				logo: "/prosperjobs-logo.png",
 			},
 			{
+				label: "VibeScores",
+				sublabel: "Football score prediction league",
+				url: "https://vibescores.xyz",
+				logo: "/vibescores-logo.png",
+			},
+			{
 				label: "Podcast",
 				gapBefore: true,
 				compact: true,
+				half: true,
 				url: "https://open.spotify.com/show/5dlhqXHwdjDkiuOOvhcRa5?si=3063c552d402433f",
 				icon: "spotify",
 			},
 			{
 				label: "Writing",
 				compact: true,
+				half: true,
 				url: "https://pkhiani.medium.com/",
 				icon: "medium",
 			},
@@ -214,6 +223,15 @@ const INFO = {
 			logo: "/prosperjobs-logo.png",
 			linkText: "View Project",
 			link: "https://prosperjobs.io",
+		},
+		{
+			title: "VibeScores",
+			description: "Football score prediction league",
+			about:
+				"Free football score prediction league: predict results across 10 competitions, climb the leaderboard and try to beat the creator.",
+			logo: "/vibescores-logo.png",
+			linkText: "View Project",
+			link: "https://vibescores.xyz",
 		},
 	],
 };
