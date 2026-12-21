@@ -20,18 +20,20 @@ const OpenEyes = ({ open }) => (
 		viewBox="0 0 800 800"
 		aria-hidden="true"
 	>
-		<g fill="none" strokeLinecap="round" strokeWidth="6">
-			<path d="M514.5 430 Q527 420.5 540.5 427.5" stroke="#9f8063" />
+		<g fill="none" strokeLinecap="round" strokeWidth="5">
+			<path d="M516 429.2 Q527 420.5 540 427.3" stroke="#9f8063" />
 			<path d="M556.5 423 Q561 416 568 417" stroke="#9f8163" />
+			{/* the end of the left eye line sits on a darker stripe */}
+			<path d="M514.8 430 L516 429.2" stroke="#8a6b52" strokeWidth="4" />
 		</g>
-		<g stroke="#35160a" strokeWidth="2">
-			<ellipse cx="527" cy="425" rx="9.5" ry="8" fill="#e6d25a" />
-			<ellipse cx="561.5" cy="418" rx="6.5" ry="7.2" fill="#e6d25a" />
+		<g fill="#2b140b">
+			<ellipse cx="528" cy="426" rx="5" ry="6" />
+			<ellipse cx="562" cy="419" rx="4" ry="5.3" />
 		</g>
-		<ellipse cx="528.5" cy="425.5" rx="4.6" ry="6" fill="#1d0f08" />
-		<ellipse cx="562.5" cy="418.5" rx="3.6" ry="5.2" fill="#1d0f08" />
-		<circle cx="530.3" cy="422.8" r="1.6" fill="white" />
-		<circle cx="563.8" cy="416" r="1.3" fill="white" />
+		<g fill="white">
+			<circle cx="529.8" cy="423.6" r="1.9" />
+			<circle cx="563.4" cy="416.8" r="1.6" />
+		</g>
 	</svg>
 );
 
