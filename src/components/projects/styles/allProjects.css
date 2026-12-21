@@ -1,5 +1,6 @@
 .all-projects-container {
-	display: flex;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
 	align-items: stretch;
 	gap: 20px;
 	padding-top: 30px;
@@ -13,6 +14,6 @@
 
 @media (max-width: 1024px) {
 	.all-projects-container {
-		flex-direction: column;
+		grid-template-columns: 1fr;
 	}
 }

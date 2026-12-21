@@ -22,8 +22,18 @@ const LOCATION = "links page";
 const SHARE_URL = `${INFO.main.url}/?utm_source=share`;
 
 const LinkButton = ({ item }) => {
-	const { label, sublabel, url, logo, icon, primary, gapBefore, email, compact } =
-		item;
+	const {
+		label,
+		sublabel,
+		url,
+		logo,
+		icon,
+		primary,
+		gapBefore,
+		email,
+		compact,
+		half,
+	} = item;
 	const className = [
 		"links-btn",
 		primary && "links-btn--primary",
@@ -54,8 +64,9 @@ const LinkButton = ({ item }) => {
 		</React.Fragment>
 	);
 
+	const Wrapper = half ? "div" : "li";
 	return (
-		<li className={gapBefore ? "links-gap" : undefined}>
+		<Wrapper className={!half && gapBefore ? "links-gap" : undefined}>
 			{email ? (
 				<button
 					type="button"
@@ -74,8 +85,19 @@ const LinkButton = ({ item }) => {
 					{content}
 				</a>
 			)}
-		</li>
+		</Wrapper>
 	);
+};
+
+// Two consecutive items marked `half` share one row
+const toRows = (items) => {
+	const rows = [];
+	items.forEach((item) => {
+		const last = rows[rows.length - 1];
+		if (item.half && Array.isArray(last) && last.length === 1) last.push(item);
+		else rows.push(item.half ? [item] : item);
+	});
+	return rows;
 };
 
 const Links = () => {
@@ -181,9 +203,24 @@ const Links = () => {
 					</header>
 
 					<ul className="links-list hero-enter hero-enter--2">
-						{items.map((item) => (
-							<LinkButton key={item.label} item={item} />
-						))}
+						{toRows(items).map((row) =>
+							Array.isArray(row) ? (
+								<li
+									key={row[0].label}
+									className={
+										row[0].gapBefore
+											? "links-pair links-gap"
+											: "links-pair"
+									}
+								>
+									{row.map((item) => (
+										<LinkButton key={item.label} item={item} />
+									))}
+								</li>
+							) : (
+								<LinkButton key={row.label} item={row} />
+							)
+						)}
 					</ul>
 
 					{/* Easter egg, well below the fold: scroll down to find the snoring cat */}

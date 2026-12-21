@@ -138,6 +138,13 @@ button.links-btn {
 	appearance: none;
 }
 
+/* two half-width links side by side */
+.links-pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
 /* slimmer rows for links that have no sublabel */
 .links-btn--compact {
 	min-height: 46px;
