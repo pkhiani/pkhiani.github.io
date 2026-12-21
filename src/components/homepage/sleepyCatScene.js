@@ -252,13 +252,14 @@ export default function createSleepyCatScene(canvas, { reducedMotion }) {
 			resize();
 			if (reducedMotion) renderStill();
 		},
-		poke() {
+		// nap: seconds until the Zs come back
+		poke(nap = NAP_AFTER_POKE) {
 			if (reducedMotion) return;
 			zs.forEach((z) => {
 				burst(z);
 				z.group.visible = false;
 			});
-			cycleStart = clock + NAP_AFTER_POKE;
+			cycleStart = clock + nap;
 		},
 		dispose() {
 			this.stop();
