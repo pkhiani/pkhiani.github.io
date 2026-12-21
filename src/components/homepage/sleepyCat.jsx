@@ -11,10 +11,11 @@ const TAP_WINDOW = 2500; // ms between taps before the count starts over
 const AWAKE_FOR = 3600; // ms
 
 /**
- * Open eyes laid over the closed ones. Coordinates are pixels of the 800x800
- * illustration; the fur-coloured strokes hide the sleeping eye lines.
+ * One open eye laid over the closed one; the other stays shut, so he winks.
+ * Coordinates are pixels of the 800x800 illustration; the fur-coloured
+ * strokes hide the sleeping eye line.
  */
-const OpenEyes = ({ open }) => (
+const WinkingEye = ({ open }) => (
 	<svg
 		className={`sleepy-cat-eyes${open ? " is-open" : ""}`}
 		viewBox="0 0 800 800"
@@ -22,18 +23,11 @@ const OpenEyes = ({ open }) => (
 	>
 		<g fill="none" strokeLinecap="round" strokeWidth="5">
 			<path d="M516 429.2 Q527 420.5 540 427.3" stroke="#9f8063" />
-			<path d="M556.5 423 Q561 416 568 417" stroke="#9f8163" />
 			{/* the end of the left eye line sits on a darker stripe */}
 			<path d="M514.8 430 L516 429.2" stroke="#8a6b52" strokeWidth="4" />
 		</g>
-		<g fill="#2b140b">
-			<ellipse cx="528" cy="426" rx="5" ry="6" />
-			<ellipse cx="562" cy="419" rx="4" ry="5.3" />
-		</g>
-		<g fill="white">
-			<circle cx="529.8" cy="423.6" r="1.9" />
-			<circle cx="563.4" cy="416.8" r="1.6" />
-		</g>
+		<ellipse cx="528" cy="426" rx="5" ry="6" fill="#2b140b" />
+		<circle cx="529.8" cy="423.6" r="1.9" fill="white" />
 	</svg>
 );
 
@@ -57,7 +51,7 @@ function webglAvailable() {
 const SleepyCat = ({
 	lazy = false,
 	alwaysAnimate = false,
-	wakeable = false, // three quick taps open his eyes for a moment
+	wakeable = false, // three quick taps and he winks for a moment
 	onPoke,
 	onWakeChange,
 }) => {
@@ -188,7 +182,7 @@ const SleepyCat = ({
 				alt={ALT}
 				className="homepage-image"
 			/>
-			{wakeable && <OpenEyes open={awake} />}
+			{wakeable && <WinkingEye open={awake} />}
 			{mode !== "fallback" && (
 				<canvas
 					ref={canvasRef}
