@@ -70,6 +70,57 @@
 	transition: opacity 0.8s ease;
 }
 
+.bitmoji-eyes {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.bitmoji-lids {
+	opacity: 0;
+	animation: bitmoji-blink 5.2s linear infinite;
+}
+
+.bitmoji-iris {
+	transition: transform 0.2s ease-out;
+	animation: bitmoji-glance 13s ease-in-out infinite;
+}
+
+/* cat awake: he keeps his eyes on him */
+.bitmoji-eyes.is-watching .bitmoji-iris {
+	animation: none;
+	transform: translate(8px, 4px);
+}
+
+/* shut for about 0.15s */
+@keyframes bitmoji-blink {
+	0%,
+	95%,
+	98.8%,
+	100% {
+		opacity: 0;
+	}
+	95.6%,
+	98.2% {
+		opacity: 1;
+	}
+}
+
+@keyframes bitmoji-glance {
+	0%,
+	56%,
+	74%,
+	100% {
+		transform: none;
+	}
+	59%,
+	71% {
+		transform: translate(8px, 4px);
+	}
+}
+
 .sleepy-cat-eyes {
 	position: absolute;
 	inset: 0;

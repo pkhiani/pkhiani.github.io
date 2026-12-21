@@ -31,6 +31,52 @@ const WinkingEye = ({ open }) => (
 	</svg>
 );
 
+/**
+ * The Bitmoji's eyes, redrawn over the illustration so they can blink and
+ * glance at the cat. `watching` keeps them on the cat (while he is awake).
+ */
+const BitmojiEyes = ({ watching }) => (
+	<svg
+		className={`bitmoji-eyes${watching ? " is-watching" : ""}`}
+		viewBox="0 0 800 800"
+		aria-hidden="true"
+	>
+		<clipPath id="bitmoji-eye-left">
+			<path d="M119.5 287 Q128 274.5 145 273.8 Q153 276 157 282 Q147 293.5 136 295 Q125 293.5 119.5 287Z" />
+		</clipPath>
+		<g clipPath="url(#bitmoji-eye-left)">
+			<path d="M119.5 287 Q128 274.5 145 273.8 Q153 276 157 282 Q147 293.5 136 295 Q125 293.5 119.5 287Z" fill="white" />
+			<g className="bitmoji-iris">
+				<circle cx="138.3" cy="281.3" r="8.9" fill="#8a512b" />
+				<circle cx="138.3" cy="281.8" r="4.6" fill="black" />
+				<circle cx="136" cy="278.3" r="3" fill="white" />
+			</g>
+		</g>
+		<clipPath id="bitmoji-eye-right">
+			<path d="M184.3 276 Q192 262.3 207 261.6 Q215.5 263 220.8 268 Q210 281.5 200 282.8 Q190 282 184.3 276Z" />
+		</clipPath>
+		<g clipPath="url(#bitmoji-eye-right)">
+			<path d="M184.3 276 Q192 262.3 207 261.6 Q215.5 263 220.8 268 Q210 281.5 200 282.8 Q190 282 184.3 276Z" fill="white" />
+			<g className="bitmoji-iris">
+				<circle cx="201" cy="269.3" r="8.9" fill="#8a512b" />
+				<circle cx="201" cy="269.8" r="4.6" fill="black" />
+				<circle cx="198.6" cy="266.4" r="3" fill="white" />
+			</g>
+		</g>
+		{/* closed eyes, shown for a blink: skin over the whole eye, then a lash line */}
+		<g className="bitmoji-lids" strokeLinecap="round" strokeLinejoin="round">
+			<g fill="#b98865" stroke="#b98865" strokeWidth="7">
+				<path d="M119.5 287 Q128 274.5 145 273.8 Q153 276 157 282 Q147 293.5 136 295 Q125 293.5 119.5 287Z" />
+				<path d="M184.3 276 Q192 262.3 207 261.6 Q215.5 263 220.8 268 Q210 281.5 200 282.8 Q190 282 184.3 276Z" />
+			</g>
+			<g fill="none" stroke="black" strokeWidth="3.4">
+				<path d="M118.5 286.5 Q136 296 158 282.5" />
+				<path d="M183 276 Q200 284.5 222 268.5" />
+			</g>
+		</g>
+	</svg>
+);
+
 function webglAvailable() {
 	try {
 		const canvas = document.createElement("canvas");
@@ -52,6 +98,7 @@ const SleepyCat = ({
 	lazy = false,
 	alwaysAnimate = false,
 	wakeable = false, // three quick taps and he winks for a moment
+	blinking = false, // the Bitmoji blinks and glances at the cat
 	onPoke,
 	onWakeChange,
 }) => {
@@ -182,6 +229,7 @@ const SleepyCat = ({
 				alt={ALT}
 				className="homepage-image"
 			/>
+			{blinking && <BitmojiEyes watching={awake} />}
 			{wakeable && <WinkingEye open={awake} />}
 			{mode !== "fallback" && (
 				<canvas

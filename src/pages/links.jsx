@@ -273,6 +273,7 @@ const Links = () => {
 							lazy
 							alwaysAnimate
 							wakeable
+							blinking
 							onWakeChange={(isAwake) => {
 								setCatAwake(isAwake);
 								if (isAwake)
