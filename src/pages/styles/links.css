@@ -34,6 +34,8 @@ html.links-active body {
 }
 
 .links-inner {
+	position: relative;
+	z-index: 1; /* above the drifting colour */
 	width: 100%;
 	max-width: 480px;
 	margin: 0 auto;
@@ -46,7 +48,23 @@ html.links-active body {
 	text-align: center;
 }
 
+.links-avatar-btn {
+	display: block;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.links-avatar-btn:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 3px;
+}
+
 .links-avatar {
+	display: block;
 	width: 88px;
 	height: 88px;
 	border-radius: 50%;
@@ -330,4 +348,107 @@ button.links-btn {
 	border-radius: 0 0 3px 0;
 	background-color: white;
 	transform: rotate(45deg);
+}
+
+.links-cat-line {
+	display: inline-block;
+	animation: links-line-in 0.25s ease both;
+}
+
+@keyframes links-line-in {
+	from {
+		opacity: 0;
+		transform: translateY(3px);
+	}
+}
+
+/* ------- subtle motion (all of it off with Reduce Motion) ------- */
+
+/* Two soft pools of colour that drift very slowly behind everything. They
+   fade out at the top and bottom, where the page has to match the phone's
+   status bar and toolbar. */
+.links-drift {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 240px), transparent);
+	mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 240px), transparent);
+}
+
+.links-drift::before,
+.links-drift::after {
+	content: "";
+	position: absolute;
+	width: 130vw;
+	height: 130vw;
+	border-radius: 50%;
+}
+
+.links-drift::before {
+	top: 60px;
+	left: -60vw;
+	background: radial-gradient(closest-side, rgba(176, 170, 255, 0.55), rgba(176, 170, 255, 0));
+}
+
+.links-drift::after {
+	top: 330px;
+	right: -60vw;
+	background: radial-gradient(closest-side, rgba(240, 180, 232, 0.5), rgba(240, 180, 232, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* cards arrive one by one, just after the header */
+	.links-list > li {
+		animation: hero-enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		animation-delay: calc(0.2s + var(--order, 0) * 60ms);
+	}
+
+	.links-drift::before {
+		animation: links-drift-a 26s ease-in-out infinite alternate;
+	}
+
+	.links-drift::after {
+		animation: links-drift-b 32s ease-in-out infinite alternate;
+	}
+
+	/* one soft glint across Work with me, a few seconds in */
+	.links-btn--primary {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.links-btn--primary::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 35%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+		transform: translateX(-110%);
+		pointer-events: none;
+		animation: links-glint 1.3s ease-in-out 3.5s 1 both;
+	}
+}
+
+@keyframes links-drift-a {
+	to {
+		transform: translate(55vw, 120px);
+	}
+}
+
+@keyframes links-drift-b {
+	to {
+		transform: translate(-50vw, -140px);
+	}
+}
+
+@keyframes links-glint {
+	from {
+		transform: translateX(-110%);
+	}
+	to {
+		transform: translateX(300%);
+	}
 }

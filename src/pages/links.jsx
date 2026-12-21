@@ -21,7 +21,7 @@ const LOCATION = "links page";
 // Links shared from here are tagged so Umami can show how many visits they bring
 const SHARE_URL = `${INFO.main.url}/?utm_source=share`;
 
-const LinkButton = ({ item }) => {
+const LinkButton = ({ item, order }) => {
 	const {
 		label,
 		sublabel,
@@ -66,7 +66,10 @@ const LinkButton = ({ item }) => {
 
 	const Wrapper = half ? "div" : "li";
 	return (
-		<Wrapper className={!half && gapBefore ? "links-gap" : undefined}>
+		<Wrapper
+			className={!half && gapBefore ? "links-gap" : undefined}
+			style={half ? undefined : { "--order": order }}
+		>
 			{email ? (
 				<button
 					type="button"
@@ -105,6 +108,25 @@ const Links = () => {
 	const home = SEO.find((item) => item.page === "home");
 	const [toast, setToast] = useState("");
 	const toastTimer = useRef(null);
+	const [catAwake, setCatAwake] = useState(false);
+	const avatarRef = useRef(null);
+
+	// A small bounce when the photo is tapped
+	const bounceAvatar = () => {
+		track("easter egg: photo tapped", { location: LOCATION });
+		const node = avatarRef.current;
+		if (!node || !node.animate) return;
+		node.animate(
+			[
+				{ transform: "scale(1)" },
+				{ transform: "scale(0.95)", offset: 0.2 },
+				{ transform: "scale(1.05)", offset: 0.5 },
+				{ transform: "scale(0.99)", offset: 0.78 },
+				{ transform: "scale(1)" },
+			],
+			{ duration: 420, easing: "ease-out" }
+		);
+	};
 
 	const flash = (message) => {
 		setToast(message);
@@ -161,6 +183,7 @@ const Links = () => {
 			</Helmet>
 
 			<main className="links-page">
+				<div className="links-drift" aria-hidden="true" />
 				<button
 					type="button"
 					className="links-share"
@@ -174,13 +197,20 @@ const Links = () => {
 				</div>
 				<div className="links-inner">
 					<header className="links-header hero-enter">
-						<img
-							className="links-avatar"
-							src={INFO.main.logo.replace(/^\.\./, "")}
-							alt={INFO.main.fullName}
-							width="96"
-							height="96"
-						/>
+						<button
+							type="button"
+							className="links-avatar-btn"
+							onClick={bounceAvatar}
+						>
+							<img
+								ref={avatarRef}
+								className="links-avatar"
+								src={INFO.main.logo.replace(/^\.\./, "")}
+								alt={INFO.main.fullName}
+								width="96"
+								height="96"
+							/>
+						</button>
 						<h1 className="links-name">{INFO.main.fullName}</h1>
 						<p className="links-bio">{bio}</p>
 
@@ -202,11 +232,12 @@ const Links = () => {
 						</ul>
 					</header>
 
-					<ul className="links-list hero-enter hero-enter--2">
-						{toRows(items).map((row) =>
+					<ul className="links-list">
+						{toRows(items).map((row, index) =>
 							Array.isArray(row) ? (
 								<li
 									key={row[0].label}
+									style={{ "--order": index }}
 									className={
 										row[0].gapBefore
 											? "links-pair links-gap"
@@ -218,7 +249,7 @@ const Links = () => {
 									))}
 								</li>
 							) : (
-								<LinkButton key={row.label} item={row} />
+								<LinkButton key={row.label} item={row} order={index} />
 							)
 						)}
 					</ul>
@@ -230,11 +261,24 @@ const Links = () => {
 							className="links-cat-bubble reveal-child"
 							style={{ "--reveal-delay": "600ms" }}
 						>
-							Shh, he&apos;s sleeping
+							<span
+								key={catAwake ? "awake" : "asleep"}
+								className="links-cat-line"
+								aria-live="polite"
+							>
+								{catAwake ? "Now you've done it" : "Shh, he's sleeping"}
+							</span>
 						</span>
 						<SleepyCat
 							lazy
 							alwaysAnimate
+							wakeable
+							blinking
+							onWakeChange={(isAwake) => {
+								setCatAwake(isAwake);
+								if (isAwake)
+									track("easter egg: cat woken", { location: LOCATION });
+							}}
 							onPoke={() =>
 								track("easter egg: cat poked", { location: LOCATION })
 							}
