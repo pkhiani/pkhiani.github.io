@@ -15,11 +15,12 @@ import Footer from "../components/common/footer";
 import Works from "../components/homepage/works";
 import Services from "../components/homepage/services";
 import AllProjects from "../components/projects/allProjects";
-import SleepyCat from "../components/homepage/sleepyCat";
+import CatScene from "../components/homepage/catScene";
+import { bounce } from "../components/common/bounce";
 import Reveal from "../components/common/reveal";
 
 import { faXTwitter } from "../components/common/icons";
-import { trackProps } from "../analytics";
+import { track, trackProps } from "../analytics";
 
 import INFO from "../data/user";
 import SEO from "../data/seo";
@@ -67,9 +68,6 @@ const Homepage = () => {
 		position: stayLogo ? "fixed" : "relative",
 		top: stayLogo ? "3vh" : "auto",
 		zIndex: 999,
-		border: stayLogo ? "1px solid white" : "none",
-		borderRadius: stayLogo ? "50%" : "none",
-		boxShadow: stayLogo ? "0px 4px 10px rgba(0, 0, 0, 0.25)" : "none",
 	};
 
 	return (
@@ -83,11 +81,23 @@ const Homepage = () => {
 				/>
 			</Helmet>
 
-			<div className="page-content">
+			<div className="page-content homepage">
+				<div className="homepage-drift" aria-hidden="true" />
 				<div className="content-wrapper">
 					<div className="homepage-logo-container">
 						<div style={logoStyle}>
-							<Logo width={logoSize} link={false} />
+							<button
+								type="button"
+								className="homepage-logo-btn"
+								onClick={(event) => {
+									track("easter egg: photo tapped", {
+										location: "homepage",
+									});
+									bounce(event.currentTarget.querySelector("img"));
+								}}
+							>
+								<Logo width={logoSize} link={false} />
+							</button>
 						</div>
 					</div>
 
@@ -105,7 +115,9 @@ const Homepage = () => {
 
 							<div className="homepage-first-area-right-side">
 								<div className="homepage-image-container hero-enter hero-enter--image">
-									<SleepyCat />
+									<div className="homepage-cat">
+										<CatScene location="homepage" />
+									</div>
 								</div>
 							</div>
 						</div>

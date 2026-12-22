@@ -10,7 +10,8 @@ import INFO from "../data/user";
 import SEO from "../data/seo";
 import { iconFor } from "../components/common/icons";
 import Reveal from "../components/common/reveal";
-import SleepyCat from "../components/homepage/sleepyCat";
+import { bounce } from "../components/common/bounce";
+import CatScene from "../components/homepage/catScene";
 import { track, trackProps } from "../analytics";
 import { openEmail } from "../contact";
 
@@ -108,24 +109,12 @@ const Links = () => {
 	const home = SEO.find((item) => item.page === "home");
 	const [toast, setToast] = useState("");
 	const toastTimer = useRef(null);
-	const [catAwake, setCatAwake] = useState(false);
 	const avatarRef = useRef(null);
 
 	// A small bounce when the photo is tapped
 	const bounceAvatar = () => {
 		track("easter egg: photo tapped", { location: LOCATION });
-		const node = avatarRef.current;
-		if (!node || !node.animate) return;
-		node.animate(
-			[
-				{ transform: "scale(1)" },
-				{ transform: "scale(0.95)", offset: 0.2 },
-				{ transform: "scale(1.05)", offset: 0.5 },
-				{ transform: "scale(0.99)", offset: 0.78 },
-				{ transform: "scale(1)" },
-			],
-			{ duration: 420, easing: "ease-out" }
-		);
+		bounce(avatarRef.current);
 	};
 
 	const flash = (message) => {
@@ -256,33 +245,7 @@ const Links = () => {
 
 					{/* Easter egg, well below the fold: scroll down to find the snoring cat */}
 					<Reveal className="links-cat">
-						{/* Speech bubble: the Bitmoji hushing the visitor */}
-						<span
-							className="links-cat-bubble reveal-child"
-							style={{ "--reveal-delay": "600ms" }}
-						>
-							<span
-								key={catAwake ? "awake" : "asleep"}
-								className="links-cat-line"
-								aria-live="polite"
-							>
-								{catAwake ? "Now you've done it" : "Shh, he's sleeping"}
-							</span>
-						</span>
-						<SleepyCat
-							lazy
-							alwaysAnimate
-							wakeable
-							blinking
-							onWakeChange={(isAwake) => {
-								setCatAwake(isAwake);
-								if (isAwake)
-									track("easter egg: cat woken", { location: LOCATION });
-							}}
-							onPoke={() =>
-								track("easter egg: cat poked", { location: LOCATION })
-							}
-						/>
+						<CatScene lazy location={LOCATION} />
 					</Reveal>
 				</div>
 			</main>
