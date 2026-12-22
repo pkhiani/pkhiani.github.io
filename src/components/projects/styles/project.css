@@ -6,8 +6,8 @@
 	border: 0;
 	border-radius: 20px;
 	background-color: white;
-	box-shadow: 0 1px 3px rgba(80, 60, 160, 0.08);
-	transition: background-color 0.3s ease-in-out;
+	box-shadow: var(--card-shadow);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .project a {
@@ -17,7 +17,14 @@
 }
 
 .project:hover {
-	background: #faf8ff;
+	transform: translateY(-3px);
+	box-shadow: 0 0 0 1px rgba(104, 78, 200, 0.26),
+		0 4px 8px rgba(70, 48, 160, 0.12),
+		0 18px 28px -10px rgba(70, 48, 160, 0.45);
+}
+
+.project:active {
+	transform: scale(0.985);
 }
 
 .project:hover .project-link {
@@ -42,6 +49,7 @@
 }
 
 .project-logo img {
+	border-radius: 10px;
 	max-height: 100%;
 	max-width: 100%;
 	width: auto;
