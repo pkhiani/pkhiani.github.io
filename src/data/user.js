@@ -228,7 +228,7 @@ const INFO = {
 			title: "VibeScores",
 			description: "Football score prediction league",
 			about:
-				"Free football score prediction league: predict results across 10 competitions, climb the leaderboard and try to beat the creator.",
+				"Football score prediction league: predict results across 10 competitions, climb the leaderboard and try to beat the creator.",
 			logo: "/vibescores-logo.png",
 			linkText: "View Project",
 			link: "https://vibescores.xyz",
