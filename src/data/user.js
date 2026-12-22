@@ -135,7 +135,7 @@ const INFO = {
 				icon: "spotify",
 			},
 			{
-				label: "Writing",
+				label: "Blogs",
 				compact: true,
 				half: true,
 				url: "https://pkhiani.medium.com/",
