@@ -107,7 +107,7 @@ html.links-active body {
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;
-	color: var(--secondary-color);
+	color: #3b3654; /* same plum as the subtitle */
 	font-size: 20px;
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
