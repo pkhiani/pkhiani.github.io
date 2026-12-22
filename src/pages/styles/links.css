@@ -85,7 +85,7 @@ html.links-active body {
 .links-bio {
 	margin: 4px 0 0;
 	max-width: 360px;
-	color: var(--secondary-color);
+	color: #3b3654; /* deep plum: reads clearly on the lilac, softer than the name */
 	font-size: 16px;
 	line-height: 22px;
 	text-wrap: balance;
