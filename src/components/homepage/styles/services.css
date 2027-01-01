@@ -57,20 +57,52 @@
 }
 
 .services-cta {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
 	margin-top: 30px;
 	padding: 25px;
 	border-radius: 20px;
 	background-color: rgba(255, 255, 255, 0.6);
 }
 
-.services-cta-text {
+.services-cta-title {
 	color: var(--primary-color);
 	font-size: 16px;
 	font-weight: 700;
+}
+
+.services-cta-text {
+	margin: 10px 0 0;
+	max-width: 800px;
+	color: var(--secondary-color);
+	font-size: 16px;
+	line-height: 28px;
+}
+
+.services-cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 18px;
+	margin-top: 20px;
+}
+
+.services-cta-email {
+	padding: 10px 0;
+	border: 0;
+	background: none;
+	color: var(--secondary-color);
+	font-family: inherit;
+	font-size: 14px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.services-cta-email:hover {
+	color: var(--primary-color);
+}
+
+.services-why {
+	padding-top: 60px;
 }
 
 .services-cta-link {
@@ -99,11 +131,6 @@
 @media (max-width: 1024px) {
 	.services-steps {
 		flex-direction: column;
-	}
-
-	.services-cta {
-		flex-direction: column;
-		align-items: flex-start;
 	}
 }
 
