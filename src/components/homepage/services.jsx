@@ -7,7 +7,7 @@ import { openEmail } from "../../contact";
 import "./styles/services.css";
 
 const Services = () => {
-	const { title, description, steps, cta } = INFO.services;
+	const { title, description, steps, offer, why } = INFO.services;
 
 	return (
 		<div className="services">
@@ -33,18 +33,38 @@ const Services = () => {
 			</div>
 
 			<div className="services-cta">
-				<div className="services-cta-text">{cta.text}</div>
-				<button
-					type="button"
-					className="services-cta-link"
-					onClick={openEmail}
-					{...trackProps("Work with me (email)", {
-						location: "homepage services",
-						url: "mailto:",
-					})}
-				>
-					{cta.linkText}
-				</button>
+				<h3 className="services-cta-title">{offer.title}</h3>
+				<p className="services-cta-text">{offer.text}</p>
+				<div className="services-cta-actions">
+					<a
+						className="services-cta-link"
+						href={INFO.socials.linkedin}
+						target="_blank"
+						rel="noreferrer"
+						{...trackProps("Work with me (LinkedIn)", {
+							location: "homepage services",
+							url: INFO.socials.linkedin,
+						})}
+					>
+						{offer.linkText}
+					</a>
+					<button
+						type="button"
+						className="services-cta-email"
+						onClick={openEmail}
+						{...trackProps("Work with me (email)", {
+							location: "homepage services",
+							url: "mailto:",
+						})}
+					>
+						{offer.emailText}
+					</button>
+				</div>
+			</div>
+
+			<div className="services-why">
+				<h2 className="services-title section-title-line">{why.title}</h2>
+				<div className="services-description">{why.text}</div>
 			</div>
 		</div>
 	);

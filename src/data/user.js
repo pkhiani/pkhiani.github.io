@@ -53,33 +53,43 @@ const INFO = {
 	homepage: {
 		title: "I help experts and creators build products people pay for.",
 		description:
-			"Anyone can vibe code an app now. Knowing what to build, and how to make money from it, is still the hard part. I'm a product manager who has launched my own AI tools and apps, and I help industry experts and creators turn what they know into real products.",
+			"Anyone can vibe code an app now. Knowing what to build, and how to make money from it, is still the hard part. I'm a product manager who has launched my own AI tools and apps, and I work with experts and creators who already have knowledge, clients, or an audience and want to turn that into a paid product.",
 	},
 
 	services: {
-		title: "Why AI alone isn't enough",
+		title: "Turn what you know into a paid product",
 		description:
-			"AI coding tools will build whatever you ask for. But they don't know your audience, your market, or what people will actually pay for, and they rarely push back when the idea or the business model is wrong. Their direction is only as good as the context you give them. That's the part I bring: product judgment plus the speed of building with AI. You bring the expertise and the audience.",
+			"You bring the expertise. Here's what you get from working with me.",
+		// Each step reads as something the client receives
 		steps: [
 			{
 				title: "Find the product",
 				description:
-					"Validate demand, define the offer, and choose a pricing model before writing any code.",
+					"You get a tested product idea, a clear offer, and a pricing model, all settled before any code is written.",
 			},
 			{
 				title: "Build it fast",
 				description:
-					"Ship an MVP in weeks, not quarters: an AI tool, web app, mobile app, or paid platform.",
+					"You get a working MVP in weeks, not quarters: an AI tool, web app, mobile app, or paid platform.",
 			},
 			{
 				title: "Launch & monetize",
 				description:
-					"Payments, subscriptions, onboarding, and analytics, plus the iteration loop that turns an audience into recurring revenue.",
+					"You get a live product with payments, subscriptions, onboarding, and analytics set up, plus a plan for what to improve next.",
 			},
 		],
-		cta: {
-			text: "Have expertise or an audience? Let's build your product.",
-			linkText: "Email me",
+		// Sits directly above the LinkedIn link
+		offer: {
+			title: "Work with me",
+			text:
+				"If you're an expert or creator with knowledge, clients, or an audience, I'll work with you to turn it into a paid product. We start by validating demand, defining the offer, and choosing how to charge for it. Then I build an MVP in weeks and launch it with payments, subscriptions, onboarding, and analytics.",
+			linkText: "Message me on LinkedIn",
+			emailText: "or email me",
+		},
+		why: {
+			title: "Why AI alone isn't enough",
+			text:
+				"AI coding tools will build whatever you ask for. But they don't know your audience, your market, or what people will actually pay for, and they rarely push back when the idea or the business model is wrong. Their direction is only as good as the context you give them. That's the part I bring: product judgment plus the speed of building with AI.",
 		},
 	},
 

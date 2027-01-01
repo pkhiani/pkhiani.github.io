@@ -138,7 +138,11 @@ function staticHtml(INFO) {
 				`<li><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></li>`
 		)
 		.join("")}</ol>
-<p>${esc(services.cta.text)} ${link(socials.linkedin, "Message me on LinkedIn")}</p></section>
+<h3>${esc(services.offer.title)}</h3>
+<p>${esc(services.offer.text)}</p>
+<p>${link(socials.linkedin, services.offer.linkText)}</p></section>
+<section><h2>${esc(services.why.title)}</h2>
+<p>${esc(services.why.text)}</p></section>
 <section><h2>${esc(projectsTitle)}</h2>
 <ul>${INFO.projects
 		.map(
@@ -176,9 +180,15 @@ ${INFO.homepage.description}
 
 ## What I do
 
-${INFO.services.description}
+${INFO.services.offer.text}
 
 ${INFO.services.steps.map((s) => `- **${s.title}:** ${s.description}`).join("\n")}
+
+[${INFO.services.offer.linkText}](${INFO.socials.linkedin})
+
+## ${INFO.services.why.title}
+
+${INFO.services.why.text}
 
 ## Products I've shipped
 
