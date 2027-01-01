@@ -323,11 +323,62 @@ button.links-btn {
 	transform: none;
 }
 
+/* Short offer under the buttons, just past the first screen */
+.links-offer {
+	margin-top: 64px;
+	text-align: center;
+}
+
+.links-offer-title {
+	color: #0e0a1c;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 24px;
+	text-wrap: balance;
+}
+
+.links-offer-text {
+	max-width: 330px;
+	margin: 8px auto 0;
+	color: #3b3654;
+	font-size: 15px;
+	line-height: 22px;
+	text-wrap: pretty;
+}
+
+.links-offer-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 44px;
+	margin-top: 18px;
+	padding: 0 20px;
+	box-sizing: border-box;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: var(--card-shadow);
+	color: #0e0a1c;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: transform 0.15s ease;
+}
+
+.links-offer-link:active {
+	transform: scale(0.98);
+}
+
+.links-offer-link:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
 /* The cat sits well below the fold, so it only shows up if you scroll */
 .links-cat {
 	position: relative;
 	width: min(300px, 80vw);
-	margin: 280px auto 0;
+	margin: 130px auto 0;
 	padding-bottom: 24px;
 }
 

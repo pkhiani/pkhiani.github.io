@@ -105,6 +105,13 @@ const INFO = {
 	// half: true (two in a row marked half share one row, side by side).
 	links: {
 		bio: "Product Manager building AI systems for experts & creators",
+		// Short version of services.offer, below the buttons
+		offer: {
+			title: "Turn what you know into a paid product",
+			text:
+				"Have knowledge, clients, or an audience? I'll help you find the right product, build an MVP in weeks, and launch it with payments and analytics.",
+			linkText: "Message me on LinkedIn",
+		},
 		items: [
 			{
 				label: "Well Earned",

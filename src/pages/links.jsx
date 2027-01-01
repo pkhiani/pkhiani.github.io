@@ -105,7 +105,7 @@ const toRows = (items) => {
 };
 
 const Links = () => {
-	const { bio, items, socials } = INFO.links;
+	const { bio, offer, items, socials } = INFO.links;
 	const home = SEO.find((item) => item.page === "home");
 	const [toast, setToast] = useState("");
 	const toastTimer = useRef(null);
@@ -242,6 +242,22 @@ const Links = () => {
 							)
 						)}
 					</ul>
+
+					<Reveal className="links-offer">
+						<h2 className="links-offer-title">{offer.title}</h2>
+						<p className="links-offer-text">{offer.text}</p>
+						<a
+							className="links-offer-link"
+							href={INFO.socials.linkedin}
+							{...trackProps("Work with me (LinkedIn)", {
+								location: `${LOCATION} offer`,
+								url: INFO.socials.linkedin,
+							})}
+						>
+							<FontAwesomeIcon icon={iconFor("linkedin")} aria-hidden="true" />
+							{offer.linkText}
+						</a>
+					</Reveal>
 
 					{/* Easter egg, well below the fold: scroll down to find the snoring cat */}
 					<Reveal className="links-cat">
